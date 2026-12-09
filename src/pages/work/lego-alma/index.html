@@ -19,7 +19,9 @@ a:hover{color:#1b3ac4;text-decoration:underline}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid #1c1b1a;border-bottom:2px solid #1c1b1a}
 .facts>div{padding:20px;border-right:1px solid #dcd9d4}
 .facts>div:last-child{border-right:none}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.three>*{min-width:0}
+.three img{max-width:100%}
 .two{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
 section[id]{scroll-margin-top:96px}
 nav a{position:relative;display:inline-block;padding-bottom:2px}
@@ -55,7 +57,8 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
   .universeum-row>div{flex:1 1 28% !important;min-width:110px}
 }
 @media (min-width:768px) and (max-width:1024px){
-  .cs-top{padding:20px 32px !important}html body .cs-bar{padding-left:32px !important;padding-right:32px !important}
+  .cs-top{padding:20px 32px !important}
+html body .cs-bar{padding-left:32px !important;padding-right:32px !important}
   .cs-tabs{padding:2px 32px !important}
   .cs-tabs a{min-height:40px;display:inline-flex !important;align-items:center}
   section[id]{scroll-margin-top:120px}
@@ -67,6 +70,7 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
   .night-lead{font-size:18px !important;margin-bottom:32px !important}
   .night-loc{margin-bottom:20px !important}
   .night-loc .loc-link{font-size:11px !important;letter-spacing:.14em !important}
+  .night-loc span:last-child{font-size:11px !important;letter-spacing:.14em !important}
   .night-facts>div>span:last-child{font-size:14px !important}
   .two{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px}
   .universeum-row{flex-wrap:nowrap !important}
@@ -130,21 +134,82 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
   .cs-vid video{height:auto !important}
   .space-end{height:140px !important}
 }
-
 .lv{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center;border-top:2px solid #1c1b1a;padding-top:28px}
 .lv-img{grid-column:1 / span 6}.lv-txt{grid-column:8 / span 5}
 .lv-r .lv-img{grid-column:7 / span 6;order:2}.lv-r .lv-txt{grid-column:1 / span 5}
 .orig,.flow6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .objs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:820px}
 @media (max-width:1024px){.lv{grid-template-columns:minmax(0,1fr) !important;gap:20px !important}.lv-img,.lv-txt,.lv-r .lv-img,.lv-r .lv-txt{grid-column:auto !important;order:0 !important}.lv-lo .lv-txt,.lv-r .lv-txt{order:-1 !important}.lv-r .lv-img{justify-self:start !important}.objs{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.flow6{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
-@media (max-width:767px){.pad p.alma-final-p{font-size:15px !important;line-height:1.55 !important}.obs2-img{margin:0 -20px}.obs2-list{grid-template-columns:minmax(0,1fr) !important}.orig,.flow6{grid-template-columns:minmax(0,1fr) !important;gap:20px !important}.objs{gap:12px !important}.lv-big{margin-left:-20px;margin-right:-20px;max-width:none !important}.lv-r .lv-img{justify-self:stretch !important;width:auto !important;max-width:none !important}}
-.hvx0:hover{background:#1c1b1a !important;color:#fff !important}
-.hvx1:hover{background:#1c1b1a !important;color:#fff !important}
+@media (max-width:767px){.obs2-img{margin:0 -20px}.obs2-list{grid-template-columns:minmax(0,1fr) !important}.orig,.flow6{grid-template-columns:minmax(0,1fr) !important;gap:20px !important}.objs{gap:12px !important}.lv-big{margin-left:-20px;margin-right:-20px;max-width:none !important}}
+.sh2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;max-width:900px}
+.bal{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);max-width:900px}
+.bal-list li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:baseline}
+.bal-list li::before{content:"";width:6px;height:6px;background:currentColor;transform:translateY(-2px)}
+.req3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:900px}
+.th4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.uv-tag{display:block;font:600 10px/1 Archivo;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.uv-ok{color:#122a8f}.uv-no{color:#b3200b}
+.nx{display:flex;flex-direction:column;gap:0}
+.nx li{display:grid;grid-template-columns:minmax(0,1fr) 32px minmax(0,1fr);gap:12px;align-items:baseline;padding:12px 0;border-top:1px solid rgba(169,182,238,.3)}
+.nx li:first-child{border-top:0;padding-top:0}
+.nx-f{font:400 15px/1.45 Archivo;color:#d6d4d0}.nx-a{font:700 16px/1 Archivo;color:#a9b6ee;text-align:center}.nx-d{font:600 15px/1.45 Archivo;color:#fff}
+@media (max-width:1024px){.th4{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:28px !important}}
+@media (max-width:767px){.sh2,.req3,.th4{grid-template-columns:minmax(0,1fr) !important;gap:20px !important}.bal{grid-template-columns:minmax(0,1fr) !important}.bal-mid{padding:8px 0;transform:rotate(90deg)}.nx li{grid-template-columns:minmax(0,1fr) !important;gap:4px !important}.nx-a{text-align:left;transform:rotate(90deg);width:16px}.pb-before{margin:0 -20px !important;width:auto !important;max-width:none !important}.pb-before>div{border-left:0 !important;border-right:0 !important}.pb-before figcaption{padding:0 20px}}
+.inst{display:flex;flex-direction:column;max-width:900px;border:1px solid #dcd9d4;background:#fff}
+.inst-img img{border:0 !important}
+.pb-before{max-width:900px}
+@media (min-width:768px){.inst,.pb-before{max-width:min(100%, calc((100svh - var(--hdr, 110px) - 235px) * 1.7547))}}
+.inst-txt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #dcd9d4}
+.inst-item{padding:18px 20px 20px}
+.inst-item+.inst-item{border-left:1px solid #dcd9d4}
+.inst-item p:last-child{font-size:15px !important}
+@media (max-width:767px){.inst{margin:0 -20px;border-left:0;border-right:0;max-width:none}.inst .obs2-img{margin:0 !important}.inst-txt{grid-template-columns:minmax(0,1fr) !important}.inst-item+.inst-item{border-left:0;border-top:1px solid #dcd9d4}}
+@media (max-width:767px){.pad p.obs-ttl{font-size:12px !important;line-height:1.4 !important}}
+.appr-grid{display:grid;grid-template-columns:.8fr 2fr 1.2fr;gap:24px}
+.appr-grid>div{border-top:2px solid #1c1b1a;padding-top:12px;min-width:0}
+@media (max-width:1024px){.appr-grid{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.appr-grid>div:last-child{grid-column:1 / -1}}
+@media (max-width:767px){.appr-grid{grid-template-columns:minmax(0,1fr);gap:16px}}
+.pt-sub{border-top:1px solid #dcd9d4;padding-top:10px;margin-top:12px}
+.pt-k{font:600 11px/1.3 Archivo;letter-spacing:.12em;text-transform:uppercase;color:#122a8f;margin-bottom:6px}
+.pt-v{font:400 15px/1.55 Archivo;color:#1c1b1a;margin:0;text-wrap:pretty}
+.mid-ui{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:32px;background:#f6f5f3;padding:24px}
+.mid-gif{grid-column:1 / span 7}.mid-objs{grid-column:8 / span 5}
+.mid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+.mid-grid figcaption span:first-child{font-size:14px !important}.mid-grid figcaption span:last-child{font-size:12px !important}
+@media (max-width:1024px){.mid-gif,.mid-objs{grid-column:1 / -1}}
+@media (max-width:767px){.mid-ui{margin-left:-20px;margin-right:-20px;padding:20px}}
+.pt-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pt-list li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:8px;align-items:baseline;font:400 15px/1.55 Archivo;color:#1c1b1a;text-wrap:pretty}
+.pt-list li::before{content:"";width:6px;height:6px;background:#1b3ac4;transform:translateY(-2px)}
+.tl{list-style:none;margin:0 0 56px;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:#2a2a28}
+.tl-step{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 20px;align-items:center;padding:0 0 14px}
+.tl-step:last-child{padding-bottom:0}
+.tl-n{position:relative;z-index:1;width:32px;height:32px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 13px/1 Archivo;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px #0a0a0c}
+.tl-card{background:#141416;border:1px solid #2a2a28;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;min-width:0}
+.tl-has .tl-card{grid-template-columns:minmax(0,1fr) minmax(0,300px)}
+.tl-body{padding:18px 24px;display:flex;flex-direction:column;gap:6px}
+.tl-k{font:600 11px/1.3 Archivo;letter-spacing:.12em;text-transform:uppercase;color:#a9b6ee}
+.tl-t{font:700 18px/1.3 Archivo;color:#fff;margin:0}
+.tl-body p{font:400 15px/1.55 Archivo;color:#d6d4d0;margin:0;text-wrap:pretty;max-width:520px}
+.tl-media{background:#000;border-left:1px solid #2a2a28;display:flex;align-items:center;justify-content:center;overflow:hidden;width:100%;align-self:stretch}
+.tl-media img{width:100%;height:100%}
+.uj-link{align-self:flex-start;margin-top:2px;font:600 14px/1.4 Archivo;color:#a9b6ee !important;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:inline-flex;align-items:center}
+.uj-link:hover{color:#fff !important}
+@media (max-width:767px){.tl-step{grid-template-columns:32px minmax(0,1fr);gap:0 12px;align-items:start}.tl-has .tl-card{grid-template-columns:minmax(0,1fr)}.tl-media{order:-1;border-left:0;border-bottom:1px solid #2a2a28}.tl-body{padding:14px 16px 16px}.pad .tl-body p{font-size:15px !important;color:#d6d4d0 !important}}
+@media (max-width:767px){.hifi-img{margin-left:-20px !important;margin-right:-20px !important;width:auto !important;max-width:none !important}}
+.watch{background:#0b1a5c;border:2px solid #1b3ac4;padding:28px 32px 28px;margin-top:8px}
+.watch-head{display:flex;align-items:center;gap:16px}
+.watch-play{flex:none;width:48px;height:48px;border-radius:50%;background:#1b3ac4;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px rgba(27,58,196,.25)}
+@media (max-width:767px){.watch{margin-left:-20px;margin-right:-20px;border-left:0;border-right:0;padding:24px 20px}.watch h3{font-size:22px !important}.watch .cs-vid{margin:0 -20px !important;border-left:0 !important;border-right:0 !important}.pad .watch p{color:#d6d4d0 !important}}
 /* 19 Oct: external links. In text: cobalt, thin underline. Hero location: light-blue caps, no underline. */
 .ext-link{color:#1b3ac4;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 .ext-link:hover{color:#122a8f;text-decoration-thickness:2px}
 .loc-link{font:600 12px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#a9b6ee;text-decoration:none}
 .loc-link:hover{color:#fff;text-decoration:none}
+.hvx1:hover{background:#1c1b1a !important;color:#fff !important}
+/* Mid-fidelity photo: edge to edge on phones (the 4:3 frame), caption stays inside the text margin. */
+@media (max-width:767px){.lv-r .lv-img{max-width:none !important}.lv-r .lv-img>.gray{margin-left:-20px;margin-right:-20px}}
 </style>
 </head>
 <body>
@@ -154,14 +219,14 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 <header class="cs-hd">
     <!--@case-bar-->
     <nav aria-label="Sections" class="cs-nav cs-tabs" style="display:flex;gap:20px;padding:12px 56px;overflow-x:auto;white-space:nowrap">
-<a href="#problem" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">01 Problem</a>
-<a href="#research" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">02 Research</a>
-<a href="#iteration" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">03 Iteration</a>
-<a href="#before-after" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">04 Before/after</a>
-<a href="#accessibility" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">05 Accessibility</a>
-<a href="#final" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">06 Final build</a>
-<a href="#idle" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">07 Idle mode</a>
-<a href="#reflection" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">08 Reflection</a>
+      <a href="#problem" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">01 Problem</a>
+      <a href="#research" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">02 Research</a>
+      <a href="#iteration" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">03 Iteration</a>
+      <a href="#before-after" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">04 Before/after</a>
+      <a href="#final" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">05 Final build</a>
+      <a href="#idle" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">06 Idle mode</a>
+      <a href="#accessibility" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">07 Key factors</a>
+      <a href="#reflection" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">08 Reflection</a>
 </nav>
   </header>
 
@@ -175,128 +240,210 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 <div aria-hidden="true" style="position:absolute;right:60px;top:50%;width:420px;height:420px;margin-top:-210px;border:1px solid rgba(169,182,238,.28);border-radius:50%"></div>
 <div class="night-grid" style="position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;padding:80px 56px 72px;align-items:center">
 <div class="night-text" style="grid-column:1 / span 6;display:flex;flex-direction:column">
-<div class="night-loc" style="display:flex;align-items:center;gap:10px;margin-bottom:28px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#a9b6ee;box-shadow:0 0 0 4px rgba(169,182,238,.2)"></span><a class="loc-link" href="https://www.chalmers.se/en/research/infrastructure/oso/" target="_blank" rel="noopener">Onsala Space Observatory · Onsala, Sweden <span aria-hidden="true">↗︎</span></a></div>
+<div class="night-loc" style="display:flex;align-items:center;gap:10px;margin-bottom:28px"><span aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#a9b6ee;box-shadow:0 0 0 4px rgba(169,182,238,.2)"></span><a class="loc-link" href="https://www.chalmers.se/en/research/infrastructure/oso/" rel="noopener" target="_blank">Onsala Space Observatory · Onsala, Sweden <span aria-hidden="true">↗︎</span></a></div>
 <h1 class="h1r" style="font:700 64px/1 Archivo;letter-spacing:-.045em;margin:0 0 28px;color:#fff;text-wrap:balance">Master's Thesis — LEGO ALMA</h1>
 <p class="night-lead" style="font:500 22px/1.45 Archivo;margin:0 0 48px;max-width:480px;color:#fff;text-wrap:pretty">Made the installation more accessible, engaging, and intuitive for visitors.</p>
 <div class="night-facts" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid rgba(169,182,238,.45)">
 <div style="display:flex;flex-direction:column;gap:8px;padding:16px 16px 16px 0;border-bottom:1px solid rgba(169,182,238,.25)"><span style="font:600 11px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ee">My role</span><span style="font:500 15px/1.4 Archivo">Interaction Designer &amp; UX Researcher</span></div>
 <div style="display:flex;flex-direction:column;gap:8px;padding:16px 0 16px 16px;border-bottom:1px solid rgba(169,182,238,.25);border-left:1px solid rgba(169,182,238,.25)"><span style="font:600 11px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ee">Team</span><span style="font:500 15px/1.4 Archivo">Tarek Alfutih &amp; Adam Wikström</span></div>
 <div style="display:flex;flex-direction:column;gap:8px;padding:16px 16px 16px 0"><span style="font:600 11px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ee">Duration</span><span style="font:500 15px/1.4 Archivo">Jan – Jun 2026<span class="m-hide"> · 5 months</span></span></div>
-<div style="display:flex;flex-direction:column;gap:8px;padding:16px 0 16px 16px;border-left:1px solid rgba(169,182,238,.25)"><span style="font:600 11px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ee">Methods</span><span style="font:500 15px/1.4 Archivo">Research through Design<span class="m-hide"> · iterative prototyping · usability testing</span></span></div>
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px 0 16px 16px;border-left:1px solid rgba(169,182,238,.25)"><span style="font:600 11px/1 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#a9b6ee">Approach</span><span style="font:500 15px/1.4 Archivo">Research through Design</span></div>
 </div>
 </div>
 <div class="night-photo" style="grid-column:8 / span 5;display:flex;flex-direction:column;gap:12px">
-<div style="background:#0a0a0c;outline:1px solid rgba(169,182,238,.35);outline-offset:10px;aspect-ratio:2299/2400;overflow:hidden"><img alt="LEGO ALMA — installation photo" decoding="async" loading="lazy" src="/assets/img/alma-hero.jpg" style="width:100%;display:block;height:100%;object-fit:cover"/></div>
+<div style="aspect-ratio:2299/2400;overflow:hidden;background:#0a0a0c;outline:1px solid rgba(169,182,238,.35);outline-offset:10px"><img alt="LEGO ALMA — installation photo" decoding="async" loading="lazy" src="/assets/img/alma-hero.jpg" style="width:100%;display:block;height:100%;object-fit:cover"/></div>
 <p class="night-cap" style="font:400 13px/1.4 Archivo;color:#a9b6ee;margin:10px 0 0">Outcome — Final LEGO ALMA design at Onsala Space Observatory.</p>
 </div>
 </div>
 </section>
-<section class="pad rule two" id="problem">
+<section aria-label="Overview" class="pad rule ov" id="overview" style="background:#f6f5f3">
+<div class="lbl" style="font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#75726e;margin:0 0 20px">Overview</div>
+<div class="two">
 <div>
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#b3200b"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#ec3013;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">01</span><span>Problem &amp; brief</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">An installation that needed a guide</h2>
-<p style="font:400 17px/1.6 Archivo;color:#1c1b1a;margin:0 0 14px;text-wrap:pretty">LEGO ALMA is a LEGO model of the ALMA radio telescope at Onsala Space Observatory, built to demonstrate <a class="ext-link" href="https://en.wikipedia.org/wiki/Astronomical_interferometer" target="_blank" rel="noopener">radio interferometry</a>. Its original design relied on a guide standing beside it to explain the unintuitive on-screen graphs, so visitors exploring on their own — especially the 12–18 age group the center wanted to reach — struggled to understand what it was showing or what to do.</p>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;margin:0 0 14px;text-wrap:pretty">The brief: redesign the installation so a broader, unsupervised audience could use it on its own, without losing the complexity of what it teaches.</p>
+<p style="font:400 17px/1.6 Archivo;color:#4a4744;margin:0 0 14px;text-wrap:pretty">The brief: redesign the installation so a broader, unsupervised audience — especially the 12–18 age group the center wanted to reach — could use it on its own, without losing the complexity of what it teaches.</p>
 <div class="rq" style="background:#e5e9fb;padding:20px 24px 22px;margin-top:6px;display:flex;flex-direction:column;gap:10px">
 <div class="lbl" style="font-size:11px;color:#122a8f;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="width:6px;height:6px;background:#1b3ac4"></span>Research question</div>
 <p class="rq-text" style="font:600 16px/1.55 Archivo;color:#0b1a5c;margin:0;text-wrap:pretty">What are key factors to consider when improving accessibility and engagement in a tangible user interface aimed at science communication?</p>
 </div>
 </div>
+<div>
 <div style="border-top:1px solid #dcd9d4;padding-top:16px">
 <div class="lbl" style="font-size:11px;margin-bottom:10px">Team contributions</div>
 <p style="font:600 14px/1.3 Archivo;margin:0 0 4px">My individual contribution — Illustrations &amp; animations</p>
 <p style="font:600 14px/1.3 Archivo;margin:12px 0 4px">Adam — Programming &amp; implementation (Python)</p>
 <p style="font:600 14px/1.3 Archivo;margin:12px 0 4px">Shared — <span style="font-weight:400;color:#75726e">Research, ideation, Figma prototyping, user testing, evaluation &amp; iteration</span></p>
 </div>
+</div>
+</div>
+<div class="appr" style="border-top:1px solid #dcd9d4;margin-top:40px;padding-top:24px">
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 20px;color:#1c1b1a">How we worked</h3>
+<div class="appr-grid"><div><div class="lbl" style="font-size:11px;margin-bottom:8px">Framework</div><p style="font:500 15px/1.45 Archivo;color:#1c1b1a;margin:0;text-wrap:pretty">Triple Diamond</p></div><div><div class="lbl" style="font-size:11px;margin-bottom:8px">Methods</div><p style="font:500 15px/1.45 Archivo;color:#1c1b1a;margin:0;text-wrap:pretty">Interviews, field study, observation, rapid &amp; iterative prototyping, Wizard of Oz, usability testing</p></div><div><div class="lbl" style="font-size:11px;margin-bottom:8px">Tools</div><p style="font:500 15px/1.45 Archivo;color:#1c1b1a;margin:0;text-wrap:pretty">Figma, Python, Adobe Photoshop</p></div></div>
+</div>
+</section>
+<section class="pad rule" id="problem">
+<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#b3200b"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#ec3013;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">01</span><span>Problem &amp; brief</span></div>
+<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Built by astronomers, for astronomers</h2>
+<div class="pb-top">
+<p style="font:400 17px/1.6 Archivo;color:#1c1b1a;margin:0 0 14px;max-width:760px;text-wrap:pretty">LEGO ALMA is a LEGO model of the ALMA radio telescope at Onsala Space Observatory, built to demonstrate <a class="ext-link" href="https://en.wikipedia.org/wiki/Astronomical_interferometer" rel="noopener" target="_blank">radio interferometry</a>. It was designed by astronomers for astronomers, not for a broader audience. Non-experts struggled with the scientific terminology, measurement units and graphs on the screen, and the installation relied on a guide standing beside it to explain them.</p>
+<p style="font:400 17px/1.6 Archivo;color:#4a4744;margin:0 0 14px;max-width:760px;text-wrap:pretty">This reflects a wider challenge in science communication: museums and science centers have to make complex knowledge understandable for people of different ages and backgrounds. When an interface feels unintuitive, a poor first impression can turn into frustration, and engagement drops.</p>
+</div>
+<div style="border-top:2px solid #1c1b1a;padding-top:28px;margin-top:48px">
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 8px;color:#1c1b1a">Stakeholder interviews</h3>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 20px;max-width:680px;text-wrap:pretty">Two interviews to understand what visitors struggle with.</p>
+<div class="sh2">
+<div style="border-top:1px solid #dcd9d4;padding-top:14px">
+<p style="font:600 15px/1.3 Archivo;margin:0 0 2px;color:#1c1b1a">Astronomer &amp; science communicator</p>
+<p style="font:400 14px/1.55 Archivo;color:#4a4744;margin:8px 0 0;text-wrap:pretty">Very mixed audience. LEGO ALMA often needs staff to explain it.</p>
+</div>
+<div style="border-top:1px solid #dcd9d4;padding-top:14px">
+<p style="font:600 15px/1.3 Archivo;margin:0 0 2px;color:#1c1b1a">Exhibition designer &amp; engineer</p>
+<p style="font:400 14px/1.55 Archivo;color:#4a4744;margin:8px 0 0;text-wrap:pretty">Goal: visitors leave curious. Simplify it and add sound or guidance.</p>
+</div>
+</div>
+<div class="bal" style="margin-top:32px">
+<div class="bal-col" style="background:#f6f5f3;padding:20px 24px">
+<div class="lbl" style="font-size:11px;color:#1c1b1a;margin-bottom:12px">Visitors need</div>
+<ul class="bal-list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font:400 15px/1.5 Archivo;color:#1c1b1a">
+<li>To know what to do without a guide</li>
+<li>Clear feedback on what their actions change</li>
+<li>Room to explore at their own level</li>
+</ul>
+</div>
+<div aria-hidden="true" class="bal-mid" style="display:flex;align-items:center;justify-content:center;font:700 20px/1 Archivo;color:#1b3ac4">⇄</div>
+<div class="bal-col" style="background:#e5e9fb;padding:20px 24px">
+<div class="lbl" style="font-size:11px;color:#122a8f;margin-bottom:12px">The observatory aims to</div>
+<ul class="bal-list" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font:400 15px/1.5 Archivo;color:#0b1a5c">
+<li>Spark curiosity rather than give complete explanations</li>
+<li>Build science capital, especially in younger audiences</li>
+<li>Let visitors use LEGO ALMA without staff</li>
+</ul>
+</div>
+</div>
+<div style="margin-top:32px">
+<div class="lbl" style="font-size:11px;color:#1c1b1a;margin-bottom:14px">Design requirements from the interviews</div>
+<ol class="req3" style="list-style:none;margin:0;padding:0">
+<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">R1</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Clear instructions</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">So visitors can use it without external guidance.</p></li>
+<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">R2</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Clear feedback</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Audio, video or both, for visitors at any level of experience.</p></li>
+<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">R3</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Exploration over explanation</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Reduce the information shown at once.</p></li>
+</ol>
+</div>
+</div>
 </section>
 <section class="pad rule" id="research">
 <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">02</span><span>Research &amp; observations</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">What we heard and saw on site</h2>
-<div style="display:flex;flex-direction:column;gap:28px">
+<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Understanding the starting point</h2>
+<div style="display:flex;flex-direction:column;gap:48px">
 <div>
-<p style="font:600 14px/1.3 Archivo;margin:0 0 8px">Stakeholder interviews</p>
-<p style="font:400 14px/1.5 Archivo;color:#4a4744;max-width:640px;margin:0">Interviews with Onsala's astronomer and exhibition designer: the installation depends on a guide, and its mixed-age audience makes one universal design nearly impossible.</p>
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 8px;color:#1c1b1a">What the theory told us</h3>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 16px;max-width:680px;text-wrap:pretty">Theory on science communication gave us a lens for what to look for at Universeum and in the original installation.</p>
+<div class="th4">
+<div style="border-top:1px solid #dcd9d4;padding-top:14px"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Active, not passive</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0 0 8px;text-wrap:pretty">Interactive guides can turn visitors into passive readers. They need to try, discover and feel a sense of achievement.</p><p style="font:400 12px/1.4 Archivo;color:#75726e;margin:0">Axell &amp; Hansson, 2023</p></div>
+<div style="border-top:1px solid #dcd9d4;padding-top:14px"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Intuitive, but open</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0 0 8px;text-wrap:pretty">Easy to grasp at first sight, yet open enough to explore. Too simple feels childish; too open confuses.</p><p style="font:400 12px/1.4 Archivo;color:#75726e;margin:0">Allen, 2004 · Gutwill, 2008</p></div>
+<div style="border-top:1px solid #dcd9d4;padding-top:14px"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Enjoyment helps memory</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0 0 8px;text-wrap:pretty">Positive emotions help people remember what they learn; stress and confusion weaken it.</p><p style="font:400 12px/1.4 Archivo;color:#75726e;margin:0">L. Li et al., 2020</p></div>
+<div style="border-top:1px solid #dcd9d4;padding-top:14px"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Fewer core concepts</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0 0 8px;text-wrap:pretty">Complex topics land better as a small set of concepts learned through interaction, not everything at once.</p><p style="font:400 12px/1.4 Archivo;color:#75726e;margin:0">Marchetti &amp; Valente, 2016</p></div>
 </div>
-<div>
-<p style="font:600 14px/1.3 Archivo;margin:0 0 8px">Field study at Universeum</p>
-<p style="font:400 14px/1.5 Archivo;color:#4a4744;max-width:640px;margin:0 0 4px">Field study of comparable science-center exhibits, to see how they handled complexity for young audiences.</p>
+</div>
+<div style="border-top:2px solid #1c1b1a;padding-top:28px">
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 8px;color:#1c1b1a">Field study at Universeum</h3>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;max-width:680px;margin:0 0 16px;text-wrap:pretty">Why: to see how visitors move, what they interact with, whether they understand it, and what stays untouched. We observed and tried the body, mathematics and space areas, whose purpose is close to Onsala's visitor center.</p>
 <div class="universeum-row" style="display:flex;align-items:flex-start;gap:8px">
-<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-7.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.3 Archivo;color:#75726e;margin:6px 0 0">Hands-on math installation</p></div>
-<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-9.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.3 Archivo;color:#75726e;margin:6px 0 0">Golden ratio installation</p></div>
-<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-4.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.3 Archivo;color:#75726e;margin:6px 0 0">Endocrine system wall</p></div>
-<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-5.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.3 Archivo;color:#75726e;margin:6px 0 0">Brain slice, highlighted areas</p></div>
-<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-6.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.3 Archivo;color:#75726e;margin:6px 0 0">Buttons for the brain lamps</p></div>
+<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-5.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.35 Archivo;color:#4a4744;margin:6px 0 0"><span class="uv-tag uv-ok">Worked</span>Brain slice: a lamp shows which area is used</p></div>
+<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-6.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.35 Archivo;color:#4a4744;margin:6px 0 0"><span class="uv-tag uv-ok">Worked</span>A button press links action to result</p></div>
+<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-4.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.35 Archivo;color:#4a4744;margin:6px 0 0"><span class="uv-tag uv-no">Friction</span>Endocrine wall: the lamp lights up out of view</p></div>
+<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-7.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.35 Archivo;color:#4a4744;margin:6px 0 0"><span class="uv-tag uv-no">Friction</span>Long text in small type goes unread</p></div>
+<div style="flex:1"><img alt="Universeum photo" decoding="async" loading="lazy" src="/assets/img/universeum-9.jpg" style="width:100%;display:block;aspect-ratio:3/4;height:auto;object-fit:cover"/><p style="font:400 12px/1.35 Archivo;color:#4a4744;margin:6px 0 0"><span class="uv-tag uv-no">Friction</span>Golden ratio: visitors skip the wall text for the screen</p></div>
+</div>
+<div style="background:#e5e9fb;padding:20px 24px 22px;margin-top:24px;max-width:900px">
+<div class="lbl" style="font-size:11px;color:#122a8f;display:flex;align-items:center;gap:8px;margin-bottom:10px"><span aria-hidden="true" style="width:6px;height:6px;background:#1b3ac4"></span>What we learned</div>
+<p style="font:600 16px/1.55 Archivo;color:#0b1a5c;margin:0 0 8px;text-wrap:pretty">Usability and intuitive design are essential for creating successful educational installations. A well-designed installation combines enjoyment with learning, allowing visitors to gain knowledge through exploration and interaction.</p>
+<p style="font:400 14px/1.55 Archivo;color:#122a8f;margin:0;text-wrap:pretty">Clear visual feedback, concise instructions and consistent interfaces help visitors focus on discovering scientific concepts rather than figuring out how to use the installation.</p>
 </div>
 </div>
-<div class="obs2" style="border-top:1px solid #dcd9d4;padding-top:28px;display:flex;flex-direction:column;gap:20px">
+<div class="obs2" style="border-top:2px solid #1c1b1a;padding-top:28px;display:flex;flex-direction:column;gap:20px">
 <div>
-<p style="font:600 14px/1.3 Archivo;margin:0 0 8px">Initial observations</p>
-<p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;max-width:640px;text-wrap:pretty">The original LEGO ALMA installation consisted of three main parts:</p>
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 8px;color:#1c1b1a">Investigating the original installation</h3>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0;max-width:900px;text-wrap:pretty">Why: before proposing solutions, we needed to know how the original worked and where it struggled, and to check it against the stakeholders' requirements. It consisted of three main parts:</p>
 </div>
-<div class="obs2-img" style="max-width:900px;position:relative;container-type:inline-size"><span aria-hidden="true" style="position:absolute;left:49.66%;top:36.4%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">1</span><span aria-hidden="true" style="position:absolute;left:49.66%;top:52.1%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">2</span><span aria-hidden="true" style="position:absolute;left:46.98%;top:82%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">3</span><span aria-hidden="true" style="position:absolute;left:22.1%;top:94%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#a9b6ee;border:2px solid #fff;box-sizing:border-box;color:#0b1a5c;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">A</span><span aria-hidden="true" style="position:absolute;left:5.8%;top:77.2%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#a9b6ee;border:2px solid #fff;box-sizing:border-box;color:#0b1a5c;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">B</span><img alt="The original LEGO ALMA installation: screen, buttons and board, with a close-up of a sensor and a LEGO antenna" src="/assets/img/alma-original-installation.jpg" style="width:100%;display:block;border:1px solid #dcd9d4;height:auto"/></div>
-<div class="orig" style="max-width:900px">
-<div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">1</span><span>Screen</span></p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;text-wrap:pretty">Displayed eight graphs showing antenna positions, the observed object, interferometer beam, and resulting ALMA image.</p></div>
-<div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">2</span><span>Physical buttons</span></p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;text-wrap:pretty">Four object buttons and three viewing-angle buttons.</p></div>
-<div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">3</span><span>LEGO board</span></p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;text-wrap:pretty"><span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;border-radius:50%;background:#a9b6ee;color:#0b1a5c;font:700 10px/1 Archivo;align-items:center;justify-content:center;vertical-align:1px;margin-right:5px">A</span>LEGO antennas and <span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;border-radius:50%;background:#a9b6ee;color:#0b1a5c;font:700 10px/1 Archivo;align-items:center;justify-content:center;vertical-align:1px;margin-right:5px">B</span>white magnetic sensors.</p></div>
+<div class="inst" data-nofit="">
+<div class="obs2-img inst-img" style="position:relative;container-type:inline-size"><span aria-hidden="true" style="position:absolute;left:49.66%;top:36.4%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">3</span><span aria-hidden="true" style="position:absolute;left:49.66%;top:52.1%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">2</span><span aria-hidden="true" style="position:absolute;left:46.98%;top:82%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#1b3ac4;border:2px solid #fff;box-sizing:border-box;color:#fff;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">1</span><span aria-hidden="true" style="position:absolute;left:22.1%;top:94%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#a9b6ee;border:2px solid #fff;box-sizing:border-box;color:#0b1a5c;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">A</span><span aria-hidden="true" style="position:absolute;left:5.8%;top:77.2%;transform:translate(calc(-100% - 0.6cqw),-50%);width:max(18px,2.6cqw);height:max(18px,2.6cqw);border-radius:50%;background:#a9b6ee;border:2px solid #fff;box-sizing:border-box;color:#0b1a5c;font:700 max(10px,1.3cqw)/1 Archivo;display:flex;align-items:center;justify-content:center">B</span><img alt="The original LEGO ALMA installation: screen, buttons and board, with a close-up of a sensor and a LEGO antenna" src="/assets/img/alma-original-installation.jpg" style="aspect-ratio:1788/1019;width:100%;height:auto;display:block;border:1px solid #dcd9d4"/></div>
+<div class="inst-txt">
+<div class="inst-item"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">1</span><span>LEGO board</span></p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;text-wrap:pretty"><span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;border-radius:50%;background:#a9b6ee;color:#0b1a5c;font:700 10px/1 Archivo;align-items:center;justify-content:center;vertical-align:1px;margin-right:5px">A</span>44 LEGO antennas and <span aria-hidden="true" style="display:inline-flex;width:18px;height:18px;border-radius:50%;background:#a9b6ee;color:#0b1a5c;font:700 10px/1 Archivo;align-items:center;justify-content:center;vertical-align:1px;margin-right:5px">B</span>44 white magnetic sensors.</p></div>
+<div class="inst-item"><p style="font:600 15px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">2</span><span>Physical buttons</span></p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0;text-wrap:pretty">Four object buttons and three viewing-angle buttons.</p></div>
 </div>
+</div>
+<figure class="pb-before" data-nofit="" style="margin:0;width:100%">
+<div style="border:1px solid #dcd9d4"><div style="padding:10px 14px;border-bottom:1px solid #dcd9d4;display:flex;align-items:center;gap:8px"><span aria-hidden="true" style="flex:none;width:22px;height:22px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 11px/1 Archivo;display:inline-flex;align-items:center;justify-content:center">3</span><span style="font:600 15px/1.3 Archivo;color:#1c1b1a">Screen</span></div><img alt="The original LEGO ALMA screen comparing a single-dish antenna (top row) with ALMA interferometry (bottom row)" src="/assets/img/alma-before.png" style="display:block;width:100%;height:auto;aspect-ratio:3024/1964"/></div>
+<figcaption style="font:400 14px/1.5 Archivo;color:#4a4744;margin-top:10px;max-width:760px;text-wrap:pretty">The screen showed eight graphs at once, comparing a single-dish antenna (top row, one antenna) with ALMA interferometry (bottom row, two antennas placed). Each row showed the antenna positions, the observed object, the beam and the resulting image.</figcaption>
+</figure>
 <div style="background:#fff;border:2px solid #ec3013;padding:20px 24px;max-width:900px;box-sizing:border-box;margin-top:8px">
-<p style="font:600 11px/1.3 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#1c1b1a;margin:0 0 12px">Observing visitors at the original LEGO ALMA installation</p>
+<p class="obs-ttl" style="font:600 11px/1.3 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#1c1b1a;margin:0 0 12px">Initial user observations — problems we identified</p>
 <ul class="obs2-list" style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;font:400 15px/1.5 Archivo;color:#1c1b1a">
 <li style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline"><span aria-hidden="true" style="width:6px;height:6px;background:#ec3013;transform:translateY(-2px)"></span><span>Most didn’t know where to start.</span></li>
 <li style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline"><span aria-hidden="true" style="width:6px;height:6px;background:#ec3013;transform:translateY(-2px)"></span><span>The on-screen graphs were difficult to understand on their own.</span></li>
+<li style="display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;align-items:baseline"><span aria-hidden="true" style="width:6px;height:6px;background:#ec3013;transform:translateY(-2px)"></span><span>Without clear guidelines, the purpose was unclear, so visitors hesitated to interact.</span></li>
 </ul>
 </div>
+</div>
+<div style="background:#0b1a5c;color:#fff;padding:28px 32px 30px">
+<div class="lbl" style="font-size:11px;color:#a9b6ee;margin-bottom:12px">How this shaped the next phase</div>
+<ul class="nx" style="list-style:none;margin:0;padding:0">
+<li><span class="nx-f">The graphs were hard to read</span><span aria-hidden="true" class="nx-a">→</span><span class="nx-d">Replace them with clear, visually rich feedback</span></li>
+<li><span class="nx-f">Visitors didn't know where to start</span><span aria-hidden="true" class="nx-a">→</span><span class="nx-d">Build non-intrusive instructions into the installation</span></li>
+<li><span class="nx-f">Too much information at once</span><span aria-hidden="true" class="nx-a">→</span><span class="nx-d">Focus on exploration, not explanation</span></li>
+</ul>
+<p style="font:400 14px/1.55 Archivo;color:#d6d4d0;margin:20px 0 0;max-width:760px;text-wrap:pretty">These findings fed an ideation session: 14 ideas, voted on and combined into one concept, which we reviewed with the stakeholders before building the first prototype.</p>
 </div>
 </div>
 </section>
 <section class="pad rule" id="iteration">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">03</span><span>Iteration — Research through Design, three rounds</span></div>
+<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">03</span><span>Iteration — low, mid and high fidelity</span></div>
 <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Learning by building and testing</h2>
 <p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 12px;max-width:640px;text-wrap:pretty">Research through Design was used because the research question could not be answered through theory alone. We needed to design and test the installation to understand what worked in practice.</p>
 <p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 20px;max-width:640px;text-wrap:pretty">An iterative process helped us improve the design step by step. We developed low-, mid-, and high-fidelity prototypes, tested them with users, and used what we learned from each round to guide the next design.</p>
 <div style="display:flex;flex-direction:column;gap:56px;margin-top:36px">
 <div class="lv lv-lo">
-<div class="lv-img gray"><img alt="Low-fidelity prototype: paper antennas on a printed board, a paper button strip for Galaxy, Black hole, Star and Jet, and a laptop showing the wireframe screen" data-frame="1" src="/assets/img/alma-lofi.jpg" style="width:100%;display:block;height:auto"/></div>
+<div class="lv-img gray" style="aspect-ratio:2570/1920"><img alt="Low-fidelity prototype: paper antennas on a printed board, a paper button strip for Galaxy, Black hole, Star and Jet, and a laptop showing the wireframe screen" src="/assets/img/alma-lofi.jpg" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
 <div class="lv-txt">
 <div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;margin-bottom:8px">Low-fidelity</div>
 <h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 12px;color:#1c1b1a">Paper, wood and wireframes</h3>
-<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0;text-wrap:pretty">Tested with six students and an external mentor. Reducing visual complexity increased curiosity, but the antenna-placement instructions were easy to miss.</p>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 16px;text-wrap:pretty">A printed paper representing the LEGO ALMA table, four paper buttons, eight antennas made from wood and paper, and a laptop screen representing the installation’s digital interface.</p><div class="pt-sub"><div class="pt-k">How we tested</div><p class="pt-v">Six Chalmers students and an external mentor tried it, then answered interview questions. One of us led the session; the other took notes.</p></div><div class="pt-sub"><div class="pt-k">What we learned</div><ul class="pt-list"><li>Reducing information on the screen encouraged curiosity.</li><li>Users easily overlooked the antenna-placement instructions.</li><li>Showing the final image too early reduced their motivation to place more antennas and explore further.</li></ul></div>
 </div>
 </div>
-<div style="border-top:2px solid #1c1b1a;padding-top:28px">
-<div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;margin-bottom:8px">Mid-fidelity · 4 rounds</div>
-<h3 style="font:700 26px/1.2 Archivo;letter-spacing:-.015em;margin:0 0 12px;color:#1c1b1a">A Figma UI on the real installation</h3>
-<p style="font:400 16px/1.6 Archivo;color:#4a4744;margin:0 0 24px;max-width:680px;text-wrap:pretty">Tested with children across four iterations. Simplified the interface to encourage exploration, and added an antenna counter and placement animation to provide clearer feedback.</p>
-<div class="lv-big" style="max-width:820px;background:#000"><img alt="Figma UI on the real installation" decoding="async" loading="lazy" src="/assets/img/alma-midfi-grouping.gif" style="width:100%;height:auto;display:block"/></div>
-<p style="font:400 13px/1.45 Archivo;color:#4a4744;margin:10px 0 0;max-width:680px;text-wrap:pretty">Observation view of the Astrophysical Jet after spreading 22 antennas across the LEGO table.</p>
-<div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e;margin:32px 0 8px">Observation view — four objects</div>
-<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 16px;max-width:680px;text-wrap:pretty">I illustrated 44 frames per object, later reduced to 22 to match the number of antennas. Shown here: the final frame of each sequence.</p>
-<div class="objs m-keep">
-<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000"><img alt="Observation view of a galaxy" data-frame="1" loading="lazy" src="/assets/img/alma-obj-galaxy-last.png" style="width:100%;display:block;height:auto"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Galaxy</span><span style="display:block;font:400 13px/1.45 Archivo;color:#4a4744;margin-top:2px">Shows a galaxy.</span></figcaption></figure>
-<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000"><img alt="Observation view of a protoplanetary disk" data-frame="1" loading="lazy" src="/assets/img/alma-obj-disk-last.png" style="width:100%;display:block;height:auto"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Protoplanetary Disk</span><span style="display:block;font:400 13px/1.45 Archivo;color:#4a4744;margin-top:2px">Shows a disk of material around a young star.</span></figcaption></figure>
-<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000"><img alt="Observation view of a star" data-frame="1" loading="lazy" src="/assets/img/alma-obj-star-final.png" style="width:100%;display:block;height:auto"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Star</span><span style="display:block;font:400 13px/1.45 Archivo;color:#4a4744;margin-top:2px">Shows a star.</span></figcaption></figure>
-<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000"><img alt="Observation view of an astrophysical jet" data-frame="1" loading="lazy" src="/assets/img/alma-obj-jet-last.png" style="width:100%;display:block;height:auto"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Astrophysical Jet</span><span style="display:block;font:400 13px/1.45 Archivo;color:#4a4744;margin-top:2px">Shows a jet of material from an astronomical object.</span></figcaption></figure>
-</div>
-</div>
+<div class="mid">
 <div class="lv lv-r">
-<div class="lv-img gray" style="max-width:520px;justify-self:end;width:100%"><img alt="The final LEGO ALMA installation: the Python interface on the screen above the physical buttons and the LEGO board with antennas" data-frame="1" src="/assets/img/alma-hifi-result-1400.jpg" style="width:100%;display:block;height:auto"/></div>
+<figure class="lv-img" style="margin:0;max-width:520px;justify-self:end;width:100%"><div class="gray" style="aspect-ratio:4/3"><img alt="Mid-fidelity Wizard of Oz test: the Figma prototype on the real LEGO ALMA screen, with a team member operating it from a laptop beside the table" decoding="async" loading="lazy" src="/assets/img/alma-midfi-install.jpg" style="width:100%;height:100%;object-fit:cover;display:block"/></div><figcaption style="font:400 13px/1.45 Archivo;color:#4a4744;margin-top:10px;text-wrap:pretty">Wizard of Oz testing: one of us changed the screen live, depending on what visitors did with the installation.</figcaption></figure>
+
+<div class="lv-txt">
+<div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;margin-bottom:8px">Mid-fidelity · 4 rounds</div>
+<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 12px;color:#1c1b1a">A Figma UI on the real installation</h3>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 16px;text-wrap:pretty">Our Figma prototype displayed on the real installation’s screen at Onsala Space Observatory’s visitor centre, refined through four rounds of user testing and design iteration.</p><div class="pt-sub"><div class="pt-k">How we tested</div><p class="pt-v">School groups aged 10–18 used it while we observed them and asked informal questions.</p></div><div class="pt-sub"><div class="pt-k">What we learned</div><ul class="pt-list"><li>The physical LEGO board drew attention away from the screen.</li><li>Audio feedback helped redirect attention to the screen.</li><li>Animations provided clear instructions.</li><li>The screen position made it difficult to see the results of physical interactions.</li><li>Reducing the number of antennas by half encouraged exploration.</li></ul></div>
+</div>
+</div>
+<div class="mid-ui">
+<div class="mid-gif">
+<div class="pt-k" style="margin-bottom:10px">On screen — observation view</div>
+<div class="lv-big" style="background:#000;aspect-ratio:3024/1964"><img alt="Figma UI on the real installation" decoding="async" loading="lazy" src="/assets/img/alma-midfi-grouping.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div>
+<p style="font:400 13px/1.45 Archivo;color:#4a4744;margin:10px 0 0;text-wrap:pretty">The Astrophysical Jet after spreading 22 antennas across the LEGO table.</p>
+</div>
+<div class="mid-objs">
+<div class="pt-k" style="margin-bottom:10px">Four objects</div>
+<p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0 0 14px;text-wrap:pretty">I illustrated 44 frames per object, later reduced to 22 to match the number of antennas. Shown here: the final frame of each sequence.</p>
+<div class="mid-grid">
+<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000;aspect-ratio:1/1"><img alt="Observation view of a galaxy" loading="lazy" src="/assets/img/alma-obj-galaxy-last.png" style="width:100%;height:100%;object-fit:contain;display:block"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Galaxy</span></figcaption></figure>
+<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000;aspect-ratio:1/1"><img alt="Observation view of a protoplanetary disk" loading="lazy" src="/assets/img/alma-obj-disk-last.png" style="width:100%;height:100%;object-fit:contain;display:block"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Protoplanetary Disk</span></figcaption></figure>
+<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000;aspect-ratio:1/1"><img alt="Observation view of a star" loading="lazy" src="/assets/img/alma-obj-star-final.png" style="width:100%;height:100%;object-fit:contain;display:block"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Star</span></figcaption></figure>
+<figure class="m-keep" style="margin:0;min-width:0"><div class="m-keep" style="background:#000;aspect-ratio:1/1"><img alt="Observation view of an astrophysical jet" loading="lazy" src="/assets/img/alma-obj-jet-last.png" style="width:100%;height:100%;object-fit:contain;display:block"/></div><figcaption style="margin-top:10px"><span style="display:block;font:600 15px/1.3 Archivo;color:#1c1b1a">Astrophysical Jet</span></figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="lv lv-lo hifi">
+<div class="lv-img gray hifi-img" style="aspect-ratio:1400/1405"><img alt="The final LEGO ALMA installation: the Python interface on the screen above the physical buttons and the LEGO board with antennas" src="/assets/img/alma-hifi-result-1400.jpg" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
 <div class="lv-txt">
 <div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;margin-bottom:8px">High-fidelity</div>
 <h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 12px;color:#1c1b1a">The final interface in Python</h3>
-<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0;text-wrap:pretty">Tested through unassisted observation during three sessions with 9th-grade students. A background and text were added to the antenna-placement animation to make it easier to notice and understand.</p>
+<p style="font:400 15px/1.6 Archivo;color:#4a4744;margin:0 0 16px;text-wrap:pretty">We implemented our Figma design in Python, reusing the original system’s backend to enable real-time interaction between the physical antennas and the digital interface. The aim was to evaluate usability, accessibility and engagement without researcher assistance.</p><div class="pt-sub"><div class="pt-k">How we tested</div><p class="pt-v">Three sessions with 9th graders, observed from a distance with no one guiding them.</p></div><div class="pt-sub"><div class="pt-k">What we learned</div><ul class="pt-list"><li>Users could explore and learn independently without a guide.</li><li>Combining animations with short text supported understanding.</li><li>Audio feedback helped connect physical and digital interactions.</li><li><span><strong style="font-weight:600">Remaining challenge:</strong> Users had to repeatedly look up and down because the physical table and digital screen were not within the same line of sight.</span></li></ul></div>
 </div>
-</div>
-<div style="border-top:2px solid #1c1b1a;padding-top:28px">
-<div style="font:600 11px Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;margin-bottom:8px">Visitor flow</div>
-<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 20px;color:#1c1b1a">From first step to last</h3>
-<ol class="flow6" style="list-style:none;margin:0;padding:0">
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">1</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Watch</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">See the idle video of ALMA.</p></li>
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">2</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Start</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Press a physical button.</p></li>
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">3</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Choose</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Select an astronomical object.</p></li>
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">4</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Place</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Put antennas on the white sensors.</p></li>
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">5</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Observe</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">See the astronomical image change.</p></li>
-<li style="border-top:1px solid #dcd9d4;padding-top:14px"><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:10px">6</div><p style="font:600 16px/1.3 Archivo;margin:0 0 6px;color:#1c1b1a">Experiment</p><p style="font:400 14px/1.5 Archivo;color:#4a4744;margin:0">Spread or group the antennas and compare the results.</p></li>
-</ol>
 </div>
 </div>
 </section>
@@ -306,21 +453,59 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 <div class="ba-grid" style="display:grid;grid-template-columns:minmax(0,1540fr) minmax(0,1778fr);gap:0;border:1px solid #dcd9d4">
 <div class="ba-img" style="border-right:1px solid #dcd9d4;display:flex;flex-direction:column">
 <div class="ba-bar" style="padding:10px;border-bottom:1px solid #dcd9d4;display:flex"><span class="lbl ba-tag" style="font-size:10px;background:#fff;color:#1c1b1a;border:1px solid #1c1b1a;padding:3px 7px">Before</span></div>
-<img alt="Before: the original LEGO ALMA screen with eight graphs" decoding="async" loading="lazy" src="/assets/img/alma-before.png" style="display:block;width:100%;height:auto"/>
+<img alt="Before: the original LEGO ALMA screen with eight graphs" src="/assets/img/alma-before.png" style="display:block;width:100%;height:auto;aspect-ratio:3024/1964"/>
 </div>
 <p class="m-only ba-cap" style="display:none;margin:0"><span><strong style="font-weight:700;color:#1c1b1a">Before:</strong> a guide was needed to explain the graphs and get visitors started.</span></p>
 <div class="ba-img" style="display:flex;flex-direction:column">
 <div class="ba-bar" style="padding:10px;border-bottom:1px solid #dcd9d4;display:flex"><span class="lbl ba-tag" style="font-size:10px;background:#1b3ac4;color:#fff;border:1px solid #1b3ac4;padding:3px 7px">After</span></div>
-<img alt="After: the redesigned LEGO ALMA interface" decoding="async" loading="lazy" src="/assets/img/alma-after.png" style="display:block;width:100%;height:auto"/>
+<img alt="After: the redesigned LEGO ALMA interface" src="/assets/img/alma-after.png" style="display:block;width:100%;height:auto;aspect-ratio:1920/1080"/>
 </div>
 <p class="m-only ba-cap" style="display:none;margin:0"><span><strong style="font-weight:700;color:#122a8f">After:</strong> an animated, feedback-driven interface lets visitors place antennas and understand the result on their own.</span></p>
 </div>
 <p class="ba-txt" style="font:400 15px/1.6 Archivo;color:#4a4744;margin-top:14px;max-width:760px">Before: a guide was needed to explain the graphs and get visitors started. After: an animated, feedback-driven interface lets visitors place antennas and understand the result on their own.</p>
 </section>
+<section class="pad rule" id="final" style="background:#0a0a0c;border-bottom:2px solid #1c1b1a">
+<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 14px/1.35 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#7ee0b5"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">05</span><span>Final high-fidelity installation — how it works</span></div>
+<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 24px;text-wrap:pretty;color:#ffffff">The user journey</h2>
+<ol aria-label="The user journey, six steps" class="tl">
+<li class="tl-step tl-has"><span aria-hidden="true" class="tl-n">1</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 1</span><h3 class="tl-t">Start the experience</h3><p>Watch the introductory video and press a button to start.</p><a class="uj-link" href="#idle">Watch the full introductory video ↓</a></div><div class="tl-media" style="aspect-ratio:3508/2480"><video aria-hidden="true" autoplay="autoplay" class="amb-vid" loop="loop" muted="muted" playsinline="playsinline" preload="metadata" src="/assets/video/alma-idle-loop.mp4" style="width:100%;height:100%;display:block;object-fit:contain" tabindex="-1"></video></div></div></li>
+<li class="tl-step tl-has"><span aria-hidden="true" class="tl-n">2</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 2</span><h3 class="tl-t">Prepare the table</h3><p>If antennas are on the sensors, an animation guides visitors to return them to the storage area. Otherwise, the system skips to Step 3.</p></div><div class="tl-media" style="aspect-ratio:3508/2480"><img alt="Removing antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-reset.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div></div></li>
+<li class="tl-step"><span aria-hidden="true" class="tl-n">3</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 3</span><h3 class="tl-t">Select an object</h3><p>Choose one of four astronomical objects using the yellow buttons.</p></div></div></li>
+<li class="tl-step tl-has"><span aria-hidden="true" class="tl-n">4</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 4</span><h3 class="tl-t">Learn how to interact and start observing</h3><p>An animation and short text show how to place antennas on the white sensors. Place antennas and see the image update in real time. Audio feedback draws attention to the screen.</p></div><div class="tl-media" style="aspect-ratio:3508/2480"><img alt="Placing antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-place.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div></div></li>
+<li class="tl-step tl-has"><span aria-hidden="true" class="tl-n">5</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 5</span><h3 class="tl-t">Experiment and discover</h3><p>Follow animated instructions to spread or gather the antennas and discover the difference in the image. Visitors learn how interferometry works through hands-on experimentation, without a guide.</p></div><div class="tl-media" style="aspect-ratio:3508/2480"><img alt="Spreading and grouping antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-spread.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div></div></li>
+<li class="tl-step"><span aria-hidden="true" class="tl-n">6</span><div class="tl-card"><div class="tl-body"><span class="tl-k">Step 6</span><h3 class="tl-t">Automatic reset</h3><p>After a period of inactivity, the system resets for the next visitors.</p></div></div></li>
+</ol>
+<div class="watch">
+<div class="watch-head">
+<span aria-hidden="true" class="watch-play"><svg fill="#fff" height="18" viewbox="0 0 24 24" width="18"><path d="M8 5v14l11-7z"></path></svg></span>
+<div>
+<div class="lbl" style="font-size:12px;color:#a9b6ee;margin-bottom:6px">Final outcome</div>
+<h3 style="font:700 28px/1.2 Archivo;letter-spacing:-.015em;margin:0;color:#fff;text-wrap:balance">Watch the LEGO ALMA experience</h3>
+</div>
+</div>
+<p style="font:400 16px/1.55 Archivo;color:#d6d4d0;margin:12px 0 20px;max-width:680px;text-wrap:pretty">Now see the whole journey in action, from the first button press to exploring with the antennas.</p>
+<div class="cs-vid" style="background:#000;aspect-ratio:16/9;max-width:1100px;display:flex;align-items:center;justify-content:center;border:1px solid #1b3ac4">
+<video aria-label="Video: final outcome — a visitor using the completed LEGO ALMA installation" controls="controls" playsinline="playsinline" poster="/assets/video/alma-final-outcome-2-poster.webp" preload="metadata" style="width:100%;height:100%;display:block;object-fit:contain">
+<!-- Original (HEVC) first; browsers that cannot play HEVC (many Chrome/Firefox setups) use the H.264 copy. -->
+<source src="/assets/video/alma-final-outcome-loud-hevc.mp4" type='video/mp4; codecs="hvc1"'/>
+<source src="/assets/video/alma-final-outcome-loud-h264.mp4" type="video/mp4"/>
+</video>
+</div>
+<p style="font:400 13px/1.45 Archivo;color:#a9b6ee;margin:12px 0 0">Recorded after the thesis, with me using the redesigned installation.</p>
+</div>
+</section>
+<section class="pad rule" id="idle">
+<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">06</span><span>Idle / attract mode</span></div>
+<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Video: Introducing the ALMA radio telescope</h2>
+<p style="font:400 14px/1.6 Archivo;color:#75726e;margin:0 0 16px;max-width:760px">A video that plays on the installation’s screen when not in use, introducing the ALMA radio telescope and encouraging visitors to explore the installation.</p>
+<div class="cs-vid" style="background:#000;aspect-ratio:640/360;max-width:1100px">
+<video aria-label="Video: idle / attract mode loop shown when nobody is using the installation" controls="controls" loop="loop" playsinline="playsinline" poster="/assets/video/alma-idle-loop-poster.webp" preload="metadata" src="/assets/video/alma-idle-loop.mp4" style="width:100%;height:100%;display:block;object-fit:contain"></video>
+</div>
+</section>
 <section class="pad rule" id="accessibility">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">05</span><span>Accessibility decisions</span></div>
+<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">07</span><span>Answer to the research question</span></div>
 <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Six factors that made it easier to use</h2>
-<p style="font:400 15px/1.5 Archivo;color:#4a4744;margin:0 0 24px">Answer to the research question — six key factors identified across the testing rounds</p>
+<p style="font:400 15px/1.55 Archivo;color:#4a4744;margin:0 0 24px;max-width:760px;text-wrap:pretty">Across the testing rounds, we identified six key factors for improving accessibility and engagement in a tangible interface for science communication.</p>
 <div class="three acc-grid" style="grid-template-columns:repeat(3,1fr);row-gap:28px">
 <div><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:6px">01</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px">Reduce information overload</p><p style="font:400 14px/1.5 Archivo;color:#2f2c2a;margin:0">Removing unnecessary information improved accessibility and supported learning.</p></div>
 <div><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:6px">02</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px">Audio feedback</p><p style="font:400 14px/1.5 Archivo;color:#2f2c2a;margin:0">Increased engagement and guided attention to digital feedback.</p></div>
@@ -330,52 +515,11 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 <div><div style="font:700 13px/1 Archivo;color:#122a8f;margin-bottom:6px">06</div><p style="font:600 15px/1.3 Archivo;margin:0 0 6px">Physical–digital coherency</p><p style="font:400 14px/1.5 Archivo;color:#2f2c2a;margin:0">Complementary action and feedback made cause and effect easier to read.</p></div>
 </div>
 </section>
-<section class="pad rule" id="final" style="background:#0a0a0c;border-bottom:2px solid #1c1b1a">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 14px/1.35 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#7ee0b5"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">06</span><span>Final high-fidelity installation — how it works</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 32px;text-wrap:pretty;color:#ffffff">Remove, place, explore</h2>
-<div class="three" style="margin-bottom:48px;column-gap:24px;row-gap:32px">
-<div>
-<div style="background:#000;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1px solid #222;aspect-ratio:3508/2480;overflow:hidden"><img alt="Removing antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-reset.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div>
-<div style="font:700 17px/1.3 Archivo;margin:8px 0 6px;color:#ffffff;display:flex;align-items:baseline;gap:10px"><span style="font:700 13px/1 Archivo;letter-spacing:.08em;color:#a9b6ee">01</span>Remove</div>
-<div style="font:400 15px/1.55 Archivo;color:#d6d4d0;max-width:340px;text-wrap:pretty">Clear the board to start placing antennas from scratch.</div>
-</div>
-<div>
-<div style="background:#000;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1px solid #222;aspect-ratio:3508/2480;overflow:hidden"><img alt="Placing antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-place.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div>
-<div style="font:700 17px/1.3 Archivo;margin:8px 0 6px;color:#ffffff;display:flex;align-items:baseline;gap:10px"><span style="font:700 13px/1 Archivo;letter-spacing:.08em;color:#a9b6ee">02</span>Place</div>
-<div style="font:400 15px/1.55 Archivo;color:#d6d4d0;max-width:340px;text-wrap:pretty">Place antennas one at a time, with animated feedback confirming each one.</div>
-</div>
-<div>
-<div style="background:#000;margin-bottom:10px;display:flex;align-items:center;justify-content:center;border:1px solid #222;aspect-ratio:3508/2480;overflow:hidden"><img alt="Spreading and grouping antennas" decoding="async" loading="lazy" src="/assets/img/alma-gif-spread.gif" style="width:100%;display:block;height:100%;object-fit:contain"/></div>
-<div style="font:700 17px/1.3 Archivo;margin:8px 0 6px;color:#ffffff;display:flex;align-items:baseline;gap:10px"><span style="font:700 13px/1 Archivo;letter-spacing:.08em;color:#a9b6ee">03</span>Explore</div>
-<div style="font:400 15px/1.55 Archivo;color:#d6d4d0;max-width:340px;text-wrap:pretty">Spread or group antennas to compare how the result changes.</div>
-</div>
-</div>
-<div style="margin-bottom:0">
-<div class="lbl" style="font-size:12px;color:#a9b6ee;margin-bottom:12px;padding-top:24px;border-top:1px solid #2a2a28">Final outcome</div>
-<h3 style="font:700 22px/1.25 Archivo;letter-spacing:-.01em;color:#fff;margin:0 0 8px">Video: The installation in action</h3>
-<p class="alma-final-p" style="font:400 15px/1.55 Archivo;color:#d6d4d0;max-width:760px;margin:0 0 16px">A demonstration recorded after completing the thesis, showing me interacting with the redesigned LEGO ALMA installation.</p>
-<div class="cs-vid" style="background:#000;aspect-ratio:16/9;max-width:1100px;display:flex;align-items:center;justify-content:center;border:1px solid #2a2a28">
-<video aria-label="Video: final outcome — a visitor using the completed LEGO ALMA installation" controls="controls" playsinline="playsinline" poster="/assets/video/alma-final-outcome-2-poster.webp" preload="metadata" style="width:100%;height:100%;display:block;object-fit:contain">
-<!-- Original (HEVC) first; browsers that cannot play HEVC (many Chrome/Firefox setups) use the H.264 copy. -->
-<source src="/assets/video/alma-final-outcome-loud-hevc.mp4" type='video/mp4; codecs="hvc1"'>
-<source src="/assets/video/alma-final-outcome-loud-h264.mp4" type="video/mp4">
-</video>
-</div>
-</div>
-</section>
-<section class="pad rule" id="idle">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">07</span><span>Idle / attract mode</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">Video: Introducing the ALMA radio telescope</h2>
-<p style="font:400 14px/1.6 Archivo;color:#75726e;margin:0 0 16px;max-width:760px">A video that plays on the installation’s screen when not in use, introducing the ALMA radio telescope and encouraging visitors to explore the installation.</p>
-<div class="cs-vid" style="background:#000;aspect-ratio:640/360;max-width:1100px">
-<video aria-label="Video: idle / attract mode loop shown when nobody is using the installation" controls="controls" loop="loop" playsinline="playsinline" poster="/assets/video/alma-idle-loop-poster.webp" preload="metadata" src="/assets/video/alma-idle-loop.mp4" style="width:100%;height:100%;display:block;object-fit:contain"></video>
-</div>
-</section>
 <section class="pad" id="reflection" style="background:#e5e9fb">
 <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">08</span><span>Reflection</span></div>
 <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#b3200b">What stayed unsolved</h2>
-<p style="font:400 16px/1.6 Archivo;color:#4a4744;margin:0 0 24px;max-width:760px">Two things stayed unsolved: the physical buttons sit too far from most visitors' hands to reach comfortably, and users have to keep moving their heads between the board and the screen, missing feedback in between. Worth testing next: buttons set flat on the board, and a screen positioned lower and closer.</p>
-<a class="cs-dl hvx1" href="/files/LEGO-ALMA-Thesis.pdf" style="display:inline-block;border:2px solid #1c1b1a;color:#1c1b1a;font:600 13px/1 Archivo;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;text-decoration:none" download="LEGO-ALMA-Thesis.pdf">Download the full thesis (PDF)</a>
+<p style="font:400 16px/1.6 Archivo;color:#4a4744;margin:0 0 24px;max-width:760px">The physical buttons sit too far from most visitors' hands to reach comfortably, and users have to keep moving their heads between the board and the screen, missing feedback in between. Worth testing next: buttons set flat on the board, and a screen positioned lower and closer.</p>
+<a class="cs-dl hvx1" href="/files/LEGO-ALMA-Thesis.pdf" style="display:inline-block;border:2px solid #1c1b1a;color:#1c1b1a;font:600 13px/1 Archivo;letter-spacing:.06em;text-transform:uppercase;padding:13px 20px;text-decoration:none" target="_blank">Download the full thesis (PDF)</a>
 </section>
 <section aria-hidden="true" class="space-end" style="position:relative;overflow:hidden;height:clamp(180px,24svh,240px);border-top:2px solid #1c1b1a;background:linear-gradient(180deg,#0b1a5c 0%,#07103a 100%);color:#fff">
 <canvas aria-hidden="true" class="night-trail" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
