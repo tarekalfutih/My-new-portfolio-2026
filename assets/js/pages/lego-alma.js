@@ -1,4 +1,5 @@
-/* LEGO ALMA case study: night-sky stars, mouse meteor trail, and the research question typing in. */
+/* LEGO ALMA case study: night-sky stars, mouse meteor trail, the research question typing in, and the
+   ambient preview video in the user journey (step 1). */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -125,7 +126,23 @@
     });
   }
 
+  // Ambient preview (video.amb-vid: muted, looping, no controls): plays while on screen, pauses off it.
+  // Browsers only autoplay muted video, so muted is also set here in case the attribute was dropped.
+  function initAmbient() {
+    document.querySelectorAll('video.amb-vid').forEach(function (v) {
+      if (v._amb) return; v._amb = 1;
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+      var go = function () { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) { if (e.isIntersecting) go(); else v.pause(); });
+        }, { threshold: .25 }).observe(v);
+      } else go();
+    });
+  }
+
   document.querySelectorAll('.night-stars').forEach(fillStars);
   document.querySelectorAll('.night-trail').forEach(trailFor);
   initRQ();
+  initAmbient();
 })();
