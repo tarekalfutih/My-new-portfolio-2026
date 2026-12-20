@@ -1566,6 +1566,25 @@ html body .wrap .sf-it-v .sf-c img{margin-top:auto}
   html body .wrap .sf-it-v .sf-cmp{max-width:620px !important;gap:28px !important}
   html body .wrap .sf-it-v .sf-c img{max-height:none !important;width:100% !important}
 }
+/* phones (upright and sideways): the button moves from the hero's purple band to under the facts grid.
+   Upright, the empty band goes and the phone image takes the space; sideways, the band stays as the water. */
+html body .wrap .sf-sum .sf-sum-cta{display:none}
+@media (max-width:767px) and (orientation:portrait),(max-width:767px) and (min-height:501px),(max-height:500px) and (orientation:landscape) and (max-width:1024px){
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:none !important}
+  html body .wrap .sf-sum a.sf-sum-cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;margin:0;padding:0 6px 0 18px;box-sizing:border-box;background:#3a1a94;color:#fff;font:600 15px/1 Archivo;text-decoration:none}
+  html body .wrap .sf-sum a.sf-sum-cta>span{width:36px;height:36px;border-radius:50%;background:#cdbff7;color:#22005e;display:flex;align-items:center;justify-content:center;font:700 17px/1 Archivo}
+  html body .wrap .sf-sum a.sf-sum-cta:hover,html body .wrap .sf-sum a.sf-sum-cta:active{background:#4a2aa6;color:#fff;text-decoration:none}
+  html body .wrap .sf-sum a.sf-sum-cta:focus-visible{outline:3px solid #1b3ac4;outline-offset:3px}
+}
+@media (max-width:767px) and (orientation:portrait),(max-width:767px) and (min-height:501px){
+  html body .wrap section#overview.wl .wl-bot{display:none !important}
+  html body .wrap main>section.sf-sum{gap:20px !important}
+  html body .wrap .sf-sum .sf-sum-fx{margin-bottom:4px}
+}
+@media (max-height:500px) and (orientation:landscape) and (max-width:1024px){
+  html body .wrap section#overview.wl .wl-bot{min-height:72px !important}
+  html body .wrap .sf-sum a.sf-sum-cta{max-width:720px;height:44px;padding-right:4px}
+}
 /* desktop windows too short for the hero even at the smallest type: grow and scroll, never overlap */
 @media (min-width:1025px){
   html body .wrap section#overview.wl.first[data-grow]{height:auto !important;min-height:calc(calc(100 * var(--svh, 1vh)) - var(--hdr,102px)) !important}
@@ -1655,6 +1674,7 @@ html body .wrap .sf-it-v .sf-c img{margin-top:auto}
       <div><dt>Tools</dt><dd>Figma, Codex, Flutter, Dart</dd></div>
       <div><dt>Status</dt><dd>Functional prototype · Further user validation required</dd></div>
     </dl>
+    <a href="#film" class="sf-sum-cta">See the app in use <span aria-hidden="true">↓</span></a>
   </section>
   <div class="m-hero-cta"><a href="#film">See the app in use <span aria-hidden="true">↓</span></a></div>
 
