@@ -1792,7 +1792,7 @@
   "w": 757
  },
  "/assets/img/rb-new-available-now.webp": {
-  "h": 707,
+  "h": 1178,
   "variants": [
    [
     "/assets/img/opt/rb-new-available-now-480.webp",
@@ -1805,12 +1805,20 @@
    [
     "/assets/img/opt/rb-new-available-now-1200.webp",
     1200
+   ],
+   [
+    "/assets/img/opt/rb-new-available-now-1600.webp",
+    1600
+   ],
+   [
+    "/assets/img/opt/rb-new-available-now-2000.webp",
+    2000
    ]
   ],
-  "w": 1200
+  "w": 2000
  },
  "/assets/img/rb-new-best-available.webp": {
-  "h": 714,
+  "h": 1189,
   "variants": [
    [
     "/assets/img/opt/rb-new-best-available-480.webp",
@@ -1823,9 +1831,17 @@
    [
     "/assets/img/opt/rb-new-best-available-1200.webp",
     1200
+   ],
+   [
+    "/assets/img/opt/rb-new-best-available-1600.webp",
+    1600
+   ],
+   [
+    "/assets/img/opt/rb-new-best-available-2000.webp",
+    2000
    ]
   ],
-  "w": 1200
+  "w": 2000
  },
  "/assets/img/rb-new-home-select-anim-4.gif": {
   "h": 766,
@@ -1833,7 +1849,7 @@
   "w": 1304
  },
  "/assets/img/rb-new-my-booking.webp": {
-  "h": 704,
+  "h": 1173,
   "variants": [
    [
     "/assets/img/opt/rb-new-my-booking-480.webp",
@@ -1846,12 +1862,20 @@
    [
     "/assets/img/opt/rb-new-my-booking-1200.webp",
     1200
+   ],
+   [
+    "/assets/img/opt/rb-new-my-booking-1600.webp",
+    1600
+   ],
+   [
+    "/assets/img/opt/rb-new-my-booking-2000.webp",
+    2000
    ]
   ],
-  "w": 1200
+  "w": 2000
  },
  "/assets/img/rb-new-schedule.webp": {
-  "h": 707,
+  "h": 1178,
   "variants": [
    [
     "/assets/img/opt/rb-new-schedule-480.webp",
@@ -1864,9 +1888,17 @@
    [
     "/assets/img/opt/rb-new-schedule-1200.webp",
     1200
+   ],
+   [
+    "/assets/img/opt/rb-new-schedule-1600.webp",
+    1600
+   ],
+   [
+    "/assets/img/opt/rb-new-schedule-2000.webp",
+    2000
    ]
   ],
-  "w": 1200
+  "w": 2000
  },
  "/assets/img/record-section-after-mts8p0lk-foqw.png": {
   "h": 922,

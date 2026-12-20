@@ -163,10 +163,10 @@
  },
  "/work/resource-booking/": {
   "/assets/img/opt/rb-new-home-select-anim-4.webp": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
-  "/assets/img/rb-new-available-now.png": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
-  "/assets/img/rb-new-best-available-selected.png": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
-  "/assets/img/rb-new-my-booking-2.png": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
-  "/assets/img/rb-new-room-schedule.png": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px"
+  "/assets/img/rb-new-available-now.webp": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
+  "/assets/img/rb-new-best-available.webp": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
+  "/assets/img/rb-new-my-booking.webp": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px",
+  "/assets/img/rb-new-schedule.webp": "(max-width: 560px) 69vw, (max-width: 900px) 66vw, (max-width: 1280px) 60vw, 900px"
  },
  "/work/signalling-helmet/": {
   "/assets/img/helmet-glove-feedback.jpg": "(max-width: 560px) 100vw, (max-width: 900px) 89vw, (max-width: 1280px) 62vw, 680px",
