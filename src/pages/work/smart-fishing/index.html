@@ -1416,14 +1416,84 @@ html body .wrap main #process .sf-dd{max-width:720px !important}
 .sf-book-img{flex:none;position:relative;width:64px;height:92px}
 .sf-book-img image-slot{position:absolute;inset:0;width:100%;height:100%}
 .sf-src-book p.sf-body{margin:0 !important}
+
+/* PHONE HERO C "waterline" + summary grid 2a (20 Dec 2026). Phones in portrait only; iPad and up untouched. */
+html body .wrap .sf-sum{display:none}
+@media (max-width:767px) and (orientation:portrait),(max-width:767px) and (min-height:501px){
+  html body .wrap section#overview.wl{display:flex !important;flex-direction:column !important;min-height:calc(100svh - var(--hdr,100px)) !important;height:auto !important;background:#f3effd !important;border-bottom:0 !important;overflow:visible !important}
+  html body .wrap section#overview.wl .wl-top{flex:1 1 auto !important;display:flex !important;flex-direction:column !important;text-align:left !important;background:#f3effd !important;padding:24px 20px 0 !important;min-height:0 !important}
+  html body .wrap section#overview.wl .wl-top>div:first-child{padding-bottom:0 !important}
+  html body .wrap section#overview.wl .wl-top .lbl{font-size:12px !important;line-height:1.5 !important;letter-spacing:.1em !important;color:#4b3f78 !important;text-align:left !important;margin:0 0 14px !important}
+  html body .wrap section#overview.wl .wl-top .lbl .sf-cat1,html body .wrap section#overview.wl .wl-top .lbl .sf-cat2{display:block}
+  html body .wrap section#overview.wl .wl-top img[src*="sf-logo"]{height:36px !important;width:auto !important;margin:0 0 14px !important}
+  html body .wrap section#overview.wl .wl-top p.sf-lead{font:700 32px/1.08 Archivo !important;letter-spacing:-.025em !important;color:#22005e !important;max-width:none !important;margin:0 !important;text-wrap:balance}
+  html body .wrap section#overview.wl .wl-top p.sf-sub,html body .wrap section#overview.wl .wl-top p.sf-sub.sf-keep,html body .wrap section#overview.wl .wl-top .sf-cta{display:none !important}
+  /* the waterline: lilac above, deep purple below, phone crossing it */
+  html body .wrap section#overview.wl .wl-vis{display:flex !important;justify-content:center !important;align-items:flex-start !important;align-self:stretch !important;width:auto !important;flex:1 1 200px !important;min-height:200px !important;position:relative;margin:0 -20px !important;padding-top:22px;background:linear-gradient(to bottom,#f3effd 0,#f3effd 56%,#7b5fe0 56%,#7b5fe0 calc(56% + 3px),#22005e calc(56% + 3px))}
+  html body .wrap section#overview.wl .wl-vis::after{content:"";position:absolute;left:0;right:0;top:calc(56% + 28px);height:84px;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 84' preserveAspectRatio='none'%3E%3Cpath d='M-10 4 Q 40 -6 90 4 T 190 4 T 290 4 T 400 4' fill='none' stroke='%234a2aa6' stroke-width='2'/%3E%3Cpath d='M-10 42 Q 50 32 110 42 T 230 42 T 400 42' fill='none' stroke='%233a1a94' stroke-width='2'/%3E%3Cpath d='M-10 80 Q 60 70 130 80 T 270 80 T 400 80' fill='none' stroke='%233a1a94' stroke-width='2'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+  html body .wrap section#overview.wl .wl-phone{position:absolute !important;z-index:1 !important;top:22px !important;bottom:0 !important;left:0 !important;right:0 !important;margin:0 auto !important;width:auto !important;height:calc(100% - 22px) !important;max-height:470px !important;max-width:none !important}
+  html body .wrap section#overview.wl>svg,html body .wrap section#overview.wl .wl-fx,html body .wrap section#overview.wl .wl-phone-col,html body .wrap .m-hero-cta{display:none !important}
+  html body .wrap section#overview.wl .wl-bot{display:block !important;background:#22005e !important;padding:16px 20px 24px !important;min-height:0 !important;margin:0 !important}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:flex !important;align-items:center;justify-content:space-between;width:100%;height:48px !important;margin:0 !important;padding:0 6px 0 18px !important;box-sizing:border-box;background:#3a1a94;border:0 !important;color:#fff !important;font:600 15px/1 Archivo !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2>span{width:36px;height:36px;border-radius:50%;background:#cdbff7;color:#22005e;display:flex;align-items:center;justify-content:center;font:700 17px/1 Archivo}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:hover,html body .wrap section#overview.wl .wl-bot .sf-cta2:active{background:#4a2aa6;color:#fff !important}
+  /* summary right under the hero */
+  html body .wrap main>section.sf-sum{display:flex !important;flex-direction:column !important;grid-template-columns:none !important;gap:28px !important;padding:40px 20px 44px !important;background:#fff !important;border-bottom:2px solid #1c1b1a !important}
+  html body .wrap .sf-sum .sf-sum-intro{margin:0;font:500 19px/1.5 Archivo;letter-spacing:-.005em;color:#1c1b1a;max-width:none}
+  html body .wrap .sf-sum .sf-sum-fx{margin:0;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px;width:100%}
+  html body .wrap .sf-sum .sf-sum-fx>div{display:flex;flex-direction:column;gap:10px;padding:16px;background:#f3effd}
+  html body .wrap .sf-sum .sf-sum-fx dt{font:600 12px/1.4 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#5b3fc4}
+  html body .wrap .sf-sum .sf-sum-fx dd{margin:0;font:700 16px/1.35 Archivo;letter-spacing:-.005em;color:#22005e}
+}
+/* 600–767 px wide: keep the 540px content column */
+@media (min-width:600px) and (max-width:767px) and (orientation:portrait),(min-width:600px) and (max-width:767px) and (min-height:501px){
+  html body .wrap section#overview.wl .wl-top,html body .wrap section#overview.wl .wl-bot,html body .wrap main>section.sf-sum{padding-left:max(20px,calc((100% - 540px) / 2)) !important;padding-right:max(20px,calc((100% - 540px) / 2)) !important}
+  html body .wrap section#overview.wl .wl-vis{margin:0 calc(-1 * max(20px,calc((100vw - 540px) / 2))) !important}
+}
+
+/* 1) short portrait phones (e.g. 320 x 568): tighter spacing so the whole hero fits the first screen */
+@media (max-width:767px) and (orientation:portrait) and (max-height:640px){
+  html body .wrap section#overview.wl .wl-top{padding-top:16px !important}
+  html body .wrap section#overview.wl .wl-top .lbl{margin-bottom:10px !important}
+  html body .wrap section#overview.wl .wl-top img[src*="sf-logo"]{height:32px !important;margin-bottom:10px !important}
+  html body .wrap section#overview.wl .wl-top p.sf-lead{font-size:28px !important}
+  html body .wrap section#overview.wl .wl-vis{padding-top:16px !important;min-height:160px !important;flex-basis:160px !important}
+  html body .wrap section#overview.wl .wl-phone{top:16px !important;height:calc(100% - 16px) !important}
+  html body .wrap section#overview.wl .wl-bot{padding:12px 20px 16px !important}
+}
+/* 3) phones turned sideways (the site's landscape-phone rule): hero C side by side.
+   Text left; the phone stands on the right and dips into the deep-purple band, whose top edge is the waterline. */
+@media (max-height:500px) and (orientation:landscape) and (max-width:1024px){
+  html body .wrap section#overview.wl{display:flex !important;flex-direction:column !important;min-height:calc(100svh - var(--hdr,56px)) !important;height:auto !important;background:#f3effd !important;border-bottom:0 !important;overflow:visible !important}
+  html body .wrap section#overview.wl .wl-top{flex:1 1 auto !important;display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;column-gap:32px !important;align-items:center !important;position:relative;z-index:2;background:#f3effd !important;text-align:left !important;min-height:0 !important;padding:16px max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left)) !important}
+  html body .wrap section#overview.wl .wl-top>div:first-child{align-self:center !important;padding-bottom:16px !important}
+  html body .wrap section#overview.wl .wl-top .lbl{font-size:12px !important;line-height:1.5 !important;letter-spacing:.1em !important;color:#4b3f78 !important;text-align:left !important;margin:0 0 10px !important}
+  html body .wrap section#overview.wl .wl-top .lbl .sf-cat1,html body .wrap section#overview.wl .wl-top .lbl .sf-cat2{display:block}
+  html body .wrap section#overview.wl .wl-top img[src*="sf-logo"]{height:32px !important;width:auto !important;margin:0 0 10px !important}
+  html body .wrap section#overview.wl .wl-top p.sf-lead{font:700 26px/1.1 Archivo !important;letter-spacing:-.025em !important;color:#22005e !important;max-width:520px !important;margin:0 !important;text-wrap:balance}
+  html body .wrap section#overview.wl .wl-top p.sf-sub,html body .wrap section#overview.wl .wl-top p.sf-sub.sf-keep,html body .wrap section#overview.wl .wl-top .sf-cta{display:none !important}
+  html body .wrap section#overview.wl .wl-vis{display:flex !important;align-self:end !important;justify-content:center !important;margin:0 0 -56px !important;padding:0 !important;background:none !important;position:relative;z-index:2}
+  html body .wrap section#overview.wl .wl-phone{position:relative !important;z-index:2 !important;top:auto !important;right:auto !important;left:auto !important;bottom:auto !important;max-width:none !important;width:auto !important;height:clamp(150px,calc(100svh - var(--hdr,56px) - 33px),340px) !important;margin:0 !important}
+  html body .wrap section#overview.wl>svg,html body .wrap section#overview.wl .wl-fx,html body .wrap section#overview.wl .wl-phone-col,html body .wrap .m-hero-cta{display:none !important}
+  html body .wrap section#overview.wl .wl-bot{display:block !important;position:relative;z-index:1;min-height:0 !important;margin:0 !important;background:#22005e url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 84' preserveAspectRatio='none'%3E%3Cpath d='M-10 4 Q 40 -6 90 4 T 190 4 T 290 4 T 400 4' fill='none' stroke='%234a2aa6' stroke-width='2'/%3E%3Cpath d='M-10 42 Q 50 32 110 42 T 230 42 T 400 42' fill='none' stroke='%233a1a94' stroke-width='2'/%3E%3Cpath d='M-10 80 Q 60 70 130 80 T 270 80 T 400 80' fill='none' stroke='%233a1a94' stroke-width='2'/%3E%3C/svg%3E") right 24px top 24px/55% 56px no-repeat !important;border-top:3px solid #7b5fe0 !important;padding:12px max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left)) !important}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:flex !important;align-items:center;justify-content:space-between;width:min(360px,52%) !important;height:44px !important;margin:0 !important;padding:0 4px 0 16px !important;box-sizing:border-box;background:#3a1a94;border:0 !important;color:#fff !important;font:600 15px/1 Archivo !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2>span{width:36px;height:36px;border-radius:50%;background:#cdbff7;color:#22005e;display:flex;align-items:center;justify-content:center;font:700 17px/1 Archivo}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:hover,html body .wrap section#overview.wl .wl-bot .sf-cta2:active{background:#4a2aa6;color:#fff !important}
+  html body .wrap main>section.sf-sum{display:flex !important;flex-direction:column !important;grid-template-columns:none !important;gap:24px !important;padding:36px max(24px,env(safe-area-inset-right)) 40px max(24px,env(safe-area-inset-left)) !important;background:#fff !important;border-bottom:2px solid #1c1b1a !important}
+  html body .wrap .sf-sum .sf-sum-intro{margin:0;font:500 19px/1.5 Archivo;letter-spacing:-.005em;color:#1c1b1a;max-width:720px}
+  html body .wrap .sf-sum .sf-sum-fx{margin:0;display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px;width:100%;max-width:720px}
+  html body .wrap .sf-sum .sf-sum-fx>div{display:flex;flex-direction:column;gap:10px;padding:16px;background:#f3effd}
+  html body .wrap .sf-sum .sf-sum-fx dt{font:600 12px/1.4 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#5b3fc4}
+  html body .wrap .sf-sum .sf-sum-fx dd{margin:0;font:700 16px/1.35 Archivo;letter-spacing:-.005em;color:#22005e}
+}
 /* site port: hover states the export wrote as style-hover */
 .wl-top a.sf-cta:hover{background:#1c1b1a;color:#fff;text-decoration:none}
 /* site port: when the video is capped to the screen height it is narrower than its column; keep it
    centred so the title above and the caption below sit on the same centre line as the video */
 html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{margin-left:auto !important;margin-right:auto !important}
-/* TEST (20 Dec 2026, easy to undo): hero label reads smaller on phones. Stays 12px (minimum);
-   tighter spacing (.06em, as base.css labels) and weight 500 instead of 600 */
-@media (max-width:767px){html body .wrap section#overview .wl-top .lbl{letter-spacing:.06em !important;font-weight:500 !important}}
+/* site port: base.css centres every #main section in a 540px column at 600–767px wide; on phones turned
+   sideways the summary keeps the design's full-width padding instead */
+@media (max-height:500px) and (orientation:landscape) and (max-width:1024px){html body #main>section.sf-sum{padding-left:max(24px,env(safe-area-inset-left)) !important;padding-right:max(24px,env(safe-area-inset-right)) !important}}
 </style>
 </head>
 <body>
@@ -1463,7 +1533,7 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
   <section class="rule first wl" id="overview" aria-labelledby="sf-title" style="--ph: clamp(200px,28vh,280px); min-height: calc(100svh - 102px); display: flex; flex-direction: column; position: relative; overflow: hidden;">
     <div class="pad wl-top" style="flex: 1; display: grid; grid-template-columns: minmax(0,1fr) var(--ph); column-gap: 64px; align-items: center; padding-top: clamp(40px,7vh,80px); padding-bottom: clamp(24px,4vh,48px); background: #fff;">
       <div style="min-width: 0;">
-        <div class="lbl" style="color: #1c1b1a; margin-bottom: clamp(24px,4vh,40px);">Digital Product Design · UX/UI · Individual project · 2026</div>
+        <div class="lbl" style="color: #1c1b1a; margin-bottom: clamp(24px,4vh,40px);"><span class="sf-cat1">Digital Product Design · UX/UI · </span><span class="sf-cat2">Individual project · 2026</span></div>
         <h1 id="sf-title" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0;">Smart Fishing</h1>
         <img src="/assets/img/sf-logo.webp" width="600" height="359" alt="" fetchpriority="high" style="display: block; height: clamp(72px,8vw,108px); width: auto; margin-bottom: clamp(20px,3.5vh,32px);">
         <p class="sf-lead" style="font: 600 clamp(32px,3.9vw,54px)/1.06 Archivo; letter-spacing: -.035em; color: #1c1b1a; margin: 0; max-width: 760px; text-wrap: balance;">Helping anglers decide where and when to fish.</p>
@@ -1483,7 +1553,17 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
         <div style="padding: 22px 20px 0;"><div style="font: 600 11px/1 Archivo; letter-spacing: .16em; text-transform: uppercase; color: #a9b6ee; margin-bottom: 14px;">Tools</div><div style="font: 500 16px/1.5 Archivo; color: #fff;">Figma, Codex, Flutter, Dart</div></div>
         <div style="padding: 22px 0 0 20px;"><div style="font: 600 11px/1 Archivo; letter-spacing: .16em; text-transform: uppercase; color: #a9b6ee; margin-bottom: 14px;">Status</div><div style="font: 500 16px/1.5 Archivo; color: #fff;">Functional prototype · Further user validation required</div></div>
       </div>
+      <a href="#film" class="m-only sf-cta2" style="display: none; align-items: center; justify-content: space-between; width: 100%; height: 46px; padding: 0 16px; margin-top: 24px; box-sizing: border-box; font: 600 13px/1 Archivo; color: #fff; border: 2px solid #fff; text-decoration: none;">See the app in use <span aria-hidden="true">↓</span></a>
     </div>
+  </section>
+  <section class="sf-sum" aria-label="Project summary">
+    <p class="sf-sum-intro">Smart Fishing simplifies fishing trip planning by turning complex weather and marine data into clear recommendations, bringing fishing guides, licence purchases and catch sharing together in one app.</p>
+    <dl class="sf-sum-fx">
+      <div><dt>My role</dt><dd>End-to-end product designer</dd></div>
+      <div><dt>Design approach &amp; framework</dt><dd>User-centred and iterative design · Double Diamond</dd></div>
+      <div><dt>Tools</dt><dd>Figma, Codex, Flutter, Dart</dd></div>
+      <div><dt>Status</dt><dd>Functional prototype · Further user validation required</dd></div>
+    </dl>
   </section>
   <div class="m-hero-cta"><a href="#film">See the app in use <span aria-hidden="true">↓</span></a></div>
 
