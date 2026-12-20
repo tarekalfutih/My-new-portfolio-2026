@@ -1516,6 +1516,61 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
 /* site port: base.css centres every #main section in a 540px column at 600–767px wide; on phones turned
    sideways the summary keeps the design's full-width padding instead */
 @media (max-height:500px) and (orientation:landscape) and (max-width:1024px){html body #main>section.sf-sum{padding-left:max(24px,env(safe-area-inset-left)) !important;padding-right:max(24px,env(safe-area-inset-right)) !important}}
+/* site port, any window size (20 Dec 2026). Only applies when the hero would not fit; real iPads and
+   the approved laptop sizes fit and are untouched. smart-fishing.js sets data-fit / data-grow and --k. */
+@media (min-width:768px) and (max-width:1024px){
+  html body .wrap section#overview.wl[data-fit] .wl-top{padding-top:calc(var(--k,1) * 40px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top>div:first-child{padding-bottom:calc(var(--k,1) * 28px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top .lbl{margin-bottom:calc(var(--k,1) * 16px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top img[src*="sf-logo"]{height:calc(var(--k,1) * 60px) !important;margin-bottom:calc(var(--k,1) * 14px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top p.sf-lead{font-size:calc(var(--k,1) * 40px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top p.sf-sub{font-size:max(15px,calc(var(--k,1) * 17px)) !important;margin-top:calc(var(--k,1) * 14px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top .sf-cta{margin-top:calc(var(--k,1) * 20px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-bot{padding-top:calc(var(--k,1) * 16px) !important;padding-bottom:calc(var(--k,1) * 24px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-fx>div,html body .wrap section#overview.wl[data-fit] .wl-fx>div:nth-child(even){padding-top:calc(var(--k,1) * 14px) !important;padding-bottom:calc(var(--k,1) * 14px) !important}
+}
+/* "See the app in use" sits under the facts band (My role ...) on iPads and laptops (20 Dec 2026).
+   The phone layouts keep their own bar. Phone heights below leave room for the button (~66px). */
+@media screen and (min-width:1025px),screen and (min-width:768px) and (min-height:501px){
+  html body .wrap section#overview.wl .wl-top .sf-cta{display:none !important}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:inline-flex !important;justify-self:start;align-self:start;grid-column:1 / -1;align-items:center;gap:10px;width:auto !important;height:auto !important;min-height:46px;margin:20px 0 0 !important;padding:0 18px !important;box-sizing:border-box;font:600 15px/1 Archivo !important;letter-spacing:0;color:#fff !important;background:transparent;border:2px solid #fff !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2>span{font:600 15px/1 Archivo}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:hover{background:#fff;color:#22005e !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+}
+@media (min-width:1025px){
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
+  html body section#overview.wl .wl-phone{height:clamp(300px,calc(calc(100 * var(--svh, 1vh)) - var(--hdr,102px) - 336px),580px) !important}
+}
+@media (min-width:768px) and (max-width:1024px){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((calc(100 * var(--svh, 1vh)) - var(--hdr,127px) - 411px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px) and (orientation:landscape) and (min-height:501px){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((calc(100 * var(--svh, 1vh)) - var(--hdr,127px) - 276px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px) and (orientation:portrait){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((calc(100 * var(--svh, 1vh)) - var(--hdr,127px) - 476px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px){
+  html body .wrap section#overview.wl[data-fit] .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
+}
+
+/* before / after: both phones the same size, "Before" and "After" on one line (20 Dec 2026).
+   The two figures stretch to the same height; captions start at the top, phones end at the bottom. */
+html body .wrap .sf-it-v .sf-cmp{align-items:stretch !important}
+html body .wrap .sf-it-v .sf-c figcaption{flex:1 0 auto;justify-content:flex-start;align-items:flex-start}
+html body .wrap .sf-it-v .sf-c img{margin-top:auto}
+
+/* iPads, stacked decisions (768–900px): bigger phones so the screens can be read */
+@media (min-width:768px) and (max-width:900px){
+  html body .wrap .sf-it-v .sf-cmp{max-width:620px !important;gap:28px !important}
+  html body .wrap .sf-it-v .sf-c img{max-height:none !important;width:100% !important}
+}
+/* desktop windows too short for the hero even at the smallest type: grow and scroll, never overlap */
+@media (min-width:1025px){
+  html body .wrap section#overview.wl.first[data-grow]{height:auto !important;min-height:calc(calc(100 * var(--svh, 1vh)) - var(--hdr,102px)) !important}
+  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(calc(100 * var(--svh, 1vh)) - var(--hdr,102px) - 336px),580px) !important}
+}
 </style>
 </head>
 <body>
@@ -1969,6 +2024,6 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
 <script src="/assets/js/site.js?v=17be0410" defer></script>
 <script src="/assets/js/legacy.js?v=3b76c0cc" defer></script>
 <script src="/assets/js/fit-media.js?v=9c1174ca" defer></script>
-<script src="/assets/js/pages/smart-fishing.js?v=910d2f72" defer></script>
+<script src="/assets/js/pages/smart-fishing.js?v=b58d030a" defer></script>
 </body>
 </html>
