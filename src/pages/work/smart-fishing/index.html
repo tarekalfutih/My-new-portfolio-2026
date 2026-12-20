@@ -1507,32 +1507,6 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
   html body .wrap section#overview.wl[data-fit] .wl-bot{padding-top:calc(var(--k,1) * 16px) !important;padding-bottom:calc(var(--k,1) * 24px) !important}
   html body .wrap section#overview.wl[data-fit] .wl-fx>div,html body .wrap section#overview.wl[data-fit] .wl-fx>div:nth-child(even){padding-top:calc(var(--k,1) * 14px) !important;padding-bottom:calc(var(--k,1) * 14px) !important}
 }
-/* "See the app in use" sits under the facts band (My role ...) on iPads and laptops (20 Dec 2026).
-   The phone layouts keep their own bar. Phone heights below leave room for the button (~66px). */
-@media screen and (min-width:1025px),screen and (min-width:768px) and (min-height:501px){
-  html body .wrap section#overview.wl .wl-top .sf-cta{display:none !important}
-  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:inline-flex !important;justify-self:start;align-self:start;grid-column:1 / -1;align-items:center;gap:10px;width:auto !important;height:auto !important;min-height:46px;margin:20px 0 0 !important;padding:0 18px !important;box-sizing:border-box;font:600 15px/1 Archivo !important;letter-spacing:0;color:#fff !important;background:transparent;border:2px solid #fff !important;text-decoration:none}
-  html body .wrap section#overview.wl .wl-bot .sf-cta2>span{font:600 15px/1 Archivo}
-  html body .wrap section#overview.wl .wl-bot .sf-cta2:hover{background:#fff;color:#22005e !important;text-decoration:none}
-  html body .wrap section#overview.wl .wl-bot .sf-cta2:focus-visible{outline:3px solid #fff;outline-offset:3px}
-}
-@media (min-width:1025px){
-  html body .wrap section#overview.wl .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
-  html body section#overview.wl .wl-phone{height:clamp(300px,calc(100svh - var(--hdr,102px) - 336px),580px) !important}
-}
-@media (min-width:768px) and (max-width:1024px){
-  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 411px) * .492)) !important}
-}
-@media (min-width:768px) and (max-width:1024px) and (orientation:landscape) and (min-height:501px){
-  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 276px) * .492)) !important}
-}
-@media (min-width:768px) and (max-width:1024px) and (orientation:portrait){
-  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 476px) * .492)) !important}
-}
-@media (min-width:768px) and (max-width:1024px){
-  html body .wrap section#overview.wl[data-fit] .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
-}
-
 /* before / after: both phones the same size, "Before" and "After" on one line (20 Dec 2026).
    The two figures stretch to the same height; captions start at the top, phones end at the bottom. */
 html body .wrap .sf-it-v .sf-cmp{align-items:stretch !important}
@@ -1544,29 +1518,25 @@ html body .wrap .sf-it-v .sf-c img{margin-top:auto}
   html body .wrap .sf-it-v .sf-cmp{max-width:620px !important;gap:28px !important}
   html body .wrap .sf-it-v .sf-c img{max-height:none !important;width:100% !important}
 }
-/* phones (upright and sideways): the button moves from the hero's purple band to under the facts grid.
-   Upright, the empty band goes and the phone image takes the space; sideways, the band stays as the water. */
-html body .wrap .sf-sum .sf-sum-cta{display:none}
-@media (max-width:767px) and (orientation:portrait),(max-width:767px) and (min-height:501px),(max-height:500px) and (orientation:landscape) and (max-width:1024px){
-  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:none !important}
-  html body .wrap .sf-sum a.sf-sum-cta{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;margin:0;padding:0 6px 0 18px;box-sizing:border-box;background:#3a1a94;color:#fff;font:600 15px/1 Archivo;text-decoration:none}
-  html body .wrap .sf-sum a.sf-sum-cta>span{width:36px;height:36px;border-radius:50%;background:#cdbff7;color:#22005e;display:flex;align-items:center;justify-content:center;font:700 17px/1 Archivo}
-  html body .wrap .sf-sum a.sf-sum-cta:hover,html body .wrap .sf-sum a.sf-sum-cta:active{background:#4a2aa6;color:#fff;text-decoration:none}
-  html body .wrap .sf-sum a.sf-sum-cta:focus-visible{outline:3px solid #1b3ac4;outline-offset:3px}
-}
+/* "See the app in use" lives at the end of 02 Overview, under "My role: ..." on every screen size (20 Dec 2026).
+   The hero keeps no button: the text one and the phone bar are hidden; upright phones lose the empty purple bar. */
+html body .wrap section#overview.wl .wl-top .sf-cta,html body .wrap section#overview.wl .wl-bot .sf-cta2,html body .wrap .m-hero-cta{display:none !important}
 @media (max-width:767px) and (orientation:portrait),(max-width:767px) and (min-height:501px){
   html body .wrap section#overview.wl .wl-bot{display:none !important}
-  html body .wrap main>section.sf-sum{gap:20px !important}
-  html body .wrap .sf-sum .sf-sum-fx{margin-bottom:4px}
 }
 @media (max-height:500px) and (orientation:landscape) and (max-width:1024px){
   html body .wrap section#overview.wl .wl-bot{min-height:72px !important}
-  html body .wrap .sf-sum a.sf-sum-cta{max-width:720px;height:44px;padding-right:4px}
+}
+html body .wrap #project a.sf-ov-cta{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:28px 0 0;padding:0 18px;box-sizing:border-box;font:600 15px/1 Archivo;color:#1c1b1a;background:#fff;border:2px solid #1c1b1a;text-decoration:none}
+html body .wrap #project a.sf-ov-cta:hover,html body .wrap #project a.sf-ov-cta:active{background:#1c1b1a;color:#fff;text-decoration:none}
+html body .wrap #project a.sf-ov-cta:focus-visible{outline:3px solid #1b3ac4;outline-offset:3px}
+@media (max-width:767px){
+  html body .wrap #project a.sf-ov-cta{display:flex;justify-content:space-between;width:100%;height:48px;margin-top:24px}
 }
 /* desktop windows too short for the hero even at the smallest type: grow and scroll, never overlap */
 @media (min-width:1025px){
   html body .wrap section#overview.wl.first[data-grow]{height:auto !important;min-height:calc(100svh - var(--hdr,102px)) !important}
-  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(100svh - var(--hdr,102px) - 336px),580px) !important}
+  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(100svh - var(--hdr,102px) - 270px),580px) !important}
 }
 </style>
 </head>
@@ -1638,7 +1608,6 @@ html body .wrap .sf-sum .sf-sum-cta{display:none}
       <div><dt>Tools</dt><dd>Figma, Codex, Flutter, Dart</dd></div>
       <div><dt>Status</dt><dd>Functional prototype · Further user validation required</dd></div>
     </dl>
-    <a href="#film" class="sf-sum-cta">See the app in use <span aria-hidden="true">↓</span></a>
   </section>
   <div class="m-hero-cta"><a href="#film">See the app in use <span aria-hidden="true">↓</span></a></div>
 
@@ -1650,6 +1619,7 @@ html body .wrap .sf-sum .sf-sum-cta{display:none}
       <div class="sf-col"><p class="sf-k2">Solution</p><p class="sf-body" style="margin: 0;">Everything anglers of all experience levels need in one mobile app: recommended fishing locations, clear forecasts explaining when and why to fish, fishing licences, learning resources and a community to record catches, share experiences and encourage friendly competition.</p></div>
     </div>
     <p class="sf-role"><strong>My role:</strong> I led the design process end to end: user research, problem definition, interaction and UI design, Figma prototyping, usability testing and design iterations. Rasti Tengman worked on coding during the early stage. I later developed the entire application myself using AI-assisted coding.</p>
+    <a href="#film" class="sf-ov-cta">See the app in use <span aria-hidden="true">↓</span></a>
   </section>
 
   <section class="rule" id="film" aria-label="Demonstration video" style="background: #0a0a0c; padding: 32px 24px;">
