@@ -1507,10 +1507,47 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
   html body .wrap section#overview.wl[data-fit] .wl-bot{padding-top:calc(var(--k,1) * 16px) !important;padding-bottom:calc(var(--k,1) * 24px) !important}
   html body .wrap section#overview.wl[data-fit] .wl-fx>div,html body .wrap section#overview.wl[data-fit] .wl-fx>div:nth-child(even){padding-top:calc(var(--k,1) * 14px) !important;padding-bottom:calc(var(--k,1) * 14px) !important}
 }
+/* "See the app in use" sits under the facts band (My role ...) on iPads and laptops (20 Dec 2026).
+   The phone layouts keep their own bar. Phone heights below leave room for the button (~66px). */
+@media screen and (min-width:1025px),screen and (min-width:768px) and (min-height:501px){
+  html body .wrap section#overview.wl .wl-top .sf-cta{display:none !important}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{display:inline-flex !important;justify-self:start;align-self:start;grid-column:1 / -1;align-items:center;gap:10px;width:auto !important;height:auto !important;min-height:46px;margin:20px 0 0 !important;padding:0 18px !important;box-sizing:border-box;font:600 15px/1 Archivo !important;letter-spacing:0;color:#fff !important;background:transparent;border:2px solid #fff !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2>span{font:600 15px/1 Archivo}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:hover{background:#fff;color:#22005e !important;text-decoration:none}
+  html body .wrap section#overview.wl .wl-bot .sf-cta2:focus-visible{outline:3px solid #fff;outline-offset:3px}
+}
+@media (min-width:1025px){
+  html body .wrap section#overview.wl .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
+  html body section#overview.wl .wl-phone{height:clamp(300px,calc(100svh - var(--hdr,102px) - 336px),580px) !important}
+}
+@media (min-width:768px) and (max-width:1024px){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 411px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px) and (orientation:landscape) and (min-height:501px){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 276px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px) and (orientation:portrait){
+  html body section#overview.wl .wl-phone{width:min(100%,calc((100svh - var(--hdr,127px) - 476px) * .492)) !important}
+}
+@media (min-width:768px) and (max-width:1024px){
+  html body .wrap section#overview.wl[data-fit] .wl-bot .sf-cta2{margin-top:calc(var(--k,1) * 20px) !important}
+}
+
+/* before / after: both phones the same size, "Before" and "After" on one line (20 Dec 2026).
+   The two figures stretch to the same height; captions start at the top, phones end at the bottom. */
+html body .wrap .sf-it-v .sf-cmp{align-items:stretch !important}
+html body .wrap .sf-it-v .sf-c figcaption{flex:1 0 auto;justify-content:flex-start;align-items:flex-start}
+html body .wrap .sf-it-v .sf-c img{margin-top:auto}
+
+/* iPads, stacked decisions (768–900px): bigger phones so the screens can be read */
+@media (min-width:768px) and (max-width:900px){
+  html body .wrap .sf-it-v .sf-cmp{max-width:620px !important;gap:28px !important}
+  html body .wrap .sf-it-v .sf-c img{max-height:none !important;width:100% !important}
+}
 /* desktop windows too short for the hero even at the smallest type: grow and scroll, never overlap */
 @media (min-width:1025px){
   html body .wrap section#overview.wl.first[data-grow]{height:auto !important;min-height:calc(100svh - var(--hdr,102px)) !important}
-  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(100svh - var(--hdr,102px) - 270px),580px) !important}
+  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(100svh - var(--hdr,102px) - 336px),580px) !important}
 }
 </style>
 </head>
