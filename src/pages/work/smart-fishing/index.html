@@ -1494,6 +1494,24 @@ html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{m
 /* site port: base.css centres every #main section in a 540px column at 600–767px wide; on phones turned
    sideways the summary keeps the design's full-width padding instead */
 @media (max-height:500px) and (orientation:landscape) and (max-width:1024px){html body #main>section.sf-sum{padding-left:max(24px,env(safe-area-inset-left)) !important;padding-right:max(24px,env(safe-area-inset-right)) !important}}
+/* site port, any window size (20 Dec 2026). Only applies when the hero would not fit; real iPads and
+   the approved laptop sizes fit and are untouched. smart-fishing.js sets data-fit / data-grow and --k. */
+@media (min-width:768px) and (max-width:1024px){
+  html body .wrap section#overview.wl[data-fit] .wl-top{padding-top:calc(var(--k,1) * 40px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top>div:first-child{padding-bottom:calc(var(--k,1) * 28px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top .lbl{margin-bottom:calc(var(--k,1) * 16px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top img[src*="sf-logo"]{height:calc(var(--k,1) * 60px) !important;margin-bottom:calc(var(--k,1) * 14px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top p.sf-lead{font-size:calc(var(--k,1) * 40px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top p.sf-sub{font-size:max(15px,calc(var(--k,1) * 17px)) !important;margin-top:calc(var(--k,1) * 14px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-top .sf-cta{margin-top:calc(var(--k,1) * 20px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-bot{padding-top:calc(var(--k,1) * 16px) !important;padding-bottom:calc(var(--k,1) * 24px) !important}
+  html body .wrap section#overview.wl[data-fit] .wl-fx>div,html body .wrap section#overview.wl[data-fit] .wl-fx>div:nth-child(even){padding-top:calc(var(--k,1) * 14px) !important;padding-bottom:calc(var(--k,1) * 14px) !important}
+}
+/* desktop windows too short for the hero even at the smallest type: grow and scroll, never overlap */
+@media (min-width:1025px){
+  html body .wrap section#overview.wl.first[data-grow]{height:auto !important;min-height:calc(100svh - var(--hdr,102px)) !important}
+  html body .wrap section#overview.wl[data-grow] .wl-phone{height:clamp(220px,calc(100svh - var(--hdr,102px) - 270px),580px) !important}
+}
 </style>
 </head>
 <body>
