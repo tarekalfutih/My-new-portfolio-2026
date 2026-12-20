@@ -294,6 +294,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 @media (min-width:768px) and (max-width:1024px){
   .short-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:32px 24px !important}
 }
+/* Short cases (20 Dec 2026): all four covers share Color Rotation's shape (1421 × 1107), so its photo shows
+   whole and the other three fill the same-size frame edge to edge. Every screen size. */
+.short-grid .sc-thumb{height:auto !important;aspect-ratio:1421/1107 !important}
 </style>
 </head>
 <body>
