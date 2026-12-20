@@ -129,6 +129,12 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 /* Header edge = the content's 80px edge on desktop; 24px up to 900px like the content. */
 @media (min-width:901px){.cs-hd{--pad-x:80px}html body .cs-hd .cs-nav{padding-left:var(--pad-x) !important;padding-right:var(--pad-x) !important}}
 @media (min-width:861px) and (max-width:900px){html body .cs-bar{padding-left:24px;padding-right:24px}html body .cs-hd .cs-nav{padding-left:24px !important;padding-right:24px !important}}
+/* Hi-fi screenshot carousel (20 Dec 2026): laptops and bigger only (1025px and up); phones and iPads
+   see the walkthrough video alone. */
+@media (max-width:1024px){
+  html body .wrap .rb-car{display:none !important}
+  html body .wrap .rb-vframe + .rb-tool{margin-bottom:0 !important}
+}
 </style>
 </head>
 <body>
