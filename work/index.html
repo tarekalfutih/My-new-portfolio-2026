@@ -164,6 +164,18 @@ html body .wrap :is([style*=" 12px"],[style*=" 13px"],[style*="font-size:12px"],
   html body .wrap .filters.is-in{transform:none !important}
   .m-cover-link{display:block}
 }
+/* Filters pinned under the site header while scrolling (20 Dec 2026). work.js adds .is-stuck once it is
+   pinned (slimmer padding) and keeps --fh = its height, so a picked filter can scroll the results to just
+   below it. Short landscape screens (phones sideways) keep it in place, as before. */
+html body .wrap .filters{position:sticky !important;top:calc(var(--hdr,79px) - 1px);z-index:4;background:#fff;transition:padding .2s ease}
+html body .wrap .filters.is-stuck{padding-top:12px !important;padding-bottom:12px !important}
+html body .wrap [data-group]{scroll-margin-top:calc(var(--hdr,79px) + var(--fh,72px))}
+@media (max-width:767px){
+  html body .wrap .filters.is-stuck{padding-top:8px !important;padding-bottom:8px !important}
+  html body .wrap .filters.is-stuck .f-sel-btn{height:52px}
+}
+@media (max-height:500px) and (orientation:landscape){html body .wrap .filters{position:relative !important}}
+@media (prefers-reduced-motion:reduce){html body .wrap .filters{transition:none}}
 </style>
 </head>
 <body>
@@ -400,7 +412,7 @@ html body .wrap :is([style*=" 12px"],[style*=" 13px"],[style*="font-size:12px"],
 <script src="/assets/js/site.js?v=17be0410" defer></script>
 <script src="/assets/js/legacy.js?v=3b76c0cc" defer></script>
 <script src="/assets/js/fit-media.js?v=9c1174ca" defer></script>
-<script src="/assets/js/work.js?v=0f51601e" defer></script>
+<script src="/assets/js/work.js?v=b36309bf" defer></script>
 <script src="/assets/js/fireflies.js?v=dedac5b7" defer></script>
 </body>
 </html>
