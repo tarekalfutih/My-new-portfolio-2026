@@ -316,6 +316,9 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
 @media (min-width:768px) and (max-width:1024px){
   .short-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:32px 24px !important}
 }
+/* Short cases (20 Dec 2026): all four covers share Color Rotation's shape (1421 × 1107), so its photo shows
+   whole and the other three fill the same-size frame edge to edge. Every screen size. */
+.short-grid .sc-thumb{height:auto !important;aspect-ratio:1421/1107 !important}
 </style>
 </head>
 <body>
@@ -491,13 +494,24 @@ html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-b
         <div class="sc-desc" style="font:400 14px/1.45 Archivo;color:#75726e"><span class="sc-dtxt">Critical design, Polestar EV interfaces · </span>2025</div>
         </a>
       </article>
-      <article>
+      <!-- HIDDEN PROJECT (until redesigned, 20 Dec 2026)
+<article>
         <a href="/work/gilded-cage/?from=home" class="sc-card" style="display:block;text-decoration:none;color:inherit">
         <div class="sc-thumb" style="width:100%;background:#ececea;margin-bottom:14px;height:190px;overflow:hidden">
           <img width="847" height="600" class="slot" src="/assets/img/idx-gilded.webp" srcset="/assets/img/opt/idx-gilded-480.webp 480w, /assets/img/opt/idx-gilded-800.webp 800w, /assets/img/opt/idx-gilded-847.webp 847w" sizes="(max-width: 560px) 43vw, (max-width: 900px) 46vw, (max-width: 1280px) 21vw, 311px" alt="Gilded Cage" loading="lazy" decoding="async" data-view="1 0 0" style="height:100%;object-fit:cover;width:100%;display:block">
         </div>
         <h3 style="font:600 19px/1.15 Archivo;letter-spacing:-.02em;margin:0 0 6px">Gilded Cage</h3>
         <div class="sc-desc" style="font:400 14px/1.45 Archivo;color:#75726e"><span class="sc-dtxt">Digital game, built in Godot · </span>2025</div>
+        </a>
+      </article>
+-->
+      <article>
+        <a href="/work/color-rotation/?from=home" class="sc-card" style="display:block;text-decoration:none;color:inherit">
+        <div class="sc-thumb" style="width:100%;background:#ececea;margin-bottom:14px;height:190px;overflow:hidden">
+          <img width="1421" height="1107" class="slot" src="/assets/img/color-rotation-hero.jpg" srcset="/assets/img/opt/color-rotation-hero-480.webp 480w, /assets/img/opt/color-rotation-hero-800.webp 800w, /assets/img/opt/color-rotation-hero-1200.webp 1200w, /assets/img/opt/color-rotation-hero-1421.webp 1421w" sizes="(max-width: 1280px) 100vw, 1280px" alt="Color Rotation" loading="lazy" decoding="async" style="height:100%;object-fit:cover;width:100%;display:block">
+        </div>
+        <h3 style="font:600 19px/1.15 Archivo;letter-spacing:-.02em;margin:0 0 6px">Color Rotation</h3>
+        <div class="sc-desc" style="font:400 14px/1.45 Archivo;color:#75726e"><span class="sc-dtxt">Board game · </span>2024</div>
         </a>
       </article>
     </div>
