@@ -1421,6 +1421,9 @@ html body .wrap main #process .sf-dd{max-width:720px !important}
 /* site port: when the video is capped to the screen height it is narrower than its column; keep it
    centred so the title above and the caption below sit on the same centre line as the video */
 html body .wrap section#film>div>div,html body .wrap section#prototype>div>div{margin-left:auto !important;margin-right:auto !important}
+/* TEST (20 Dec 2026, easy to undo): hero label reads smaller on phones. Stays 12px (minimum);
+   tighter spacing (.06em, as base.css labels) and weight 500 instead of 600 */
+@media (max-width:767px){html body .wrap section#overview .wl-top .lbl{letter-spacing:.06em !important;font-weight:500 !important}}
 </style>
 </head>
 <body>
