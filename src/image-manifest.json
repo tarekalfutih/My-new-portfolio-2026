@@ -1791,6 +1791,24 @@
   ],
   "w": 757
  },
+ "/assets/img/rb-ideation-sketch.jpg": {
+  "h": 1600,
+  "variants": [
+   [
+    "/assets/img/opt/rb-ideation-sketch-480.webp",
+    480
+   ],
+   [
+    "/assets/img/opt/rb-ideation-sketch-800.webp",
+    800
+   ],
+   [
+    "/assets/img/opt/rb-ideation-sketch-1200.webp",
+    1200
+   ]
+  ],
+  "w": 1200
+ },
  "/assets/img/rb-new-available-now.webp": {
   "h": 1178,
   "variants": [
@@ -1899,6 +1917,28 @@
    ]
   ],
   "w": 2000
+ },
+ "/assets/img/rb-triple-diamond.png": {
+  "h": 664,
+  "variants": [
+   [
+    "/assets/img/opt/rb-triple-diamond-480.webp",
+    480
+   ],
+   [
+    "/assets/img/opt/rb-triple-diamond-800.webp",
+    800
+   ],
+   [
+    "/assets/img/opt/rb-triple-diamond-1200.webp",
+    1200
+   ],
+   [
+    "/assets/img/opt/rb-triple-diamond-1519.webp",
+    1519
+   ]
+  ],
+  "w": 1519
  },
  "/assets/img/record-section-after-mts8p0lk-foqw.png": {
   "h": 922,
