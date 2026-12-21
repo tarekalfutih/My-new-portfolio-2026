@@ -140,6 +140,11 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 .rb-flow-l{font:600 11px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f}
 .rb-flow-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 15px/1.5 Archivo;color:#1c1b1a}
 @media (max-width:767px){.rb-flow{grid-template-columns:1fr}}
+/* Last band before Back to Top (21 Dec 2026): same spacing as the other project pages' final band
+   (56px, 32px up to 860px, 36px on phones); it was using the page's 88px section padding. */
+html body .wrap section#future{padding-top:56px !important;padding-bottom:56px !important}
+@media (max-width:860px){html body .wrap section#future{padding-top:32px !important;padding-bottom:32px !important}}
+@media (max-width:767px){html body .wrap section#future{padding-top:36px !important;padding-bottom:36px !important}}
 </style>
 </head>
 <body>
