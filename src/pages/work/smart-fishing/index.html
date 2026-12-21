@@ -1448,7 +1448,7 @@ html body .wrap .sf-sum{display:none}
 /* 600–767 px wide: keep the 540px content column */
 @media (min-width:600px) and (max-width:767px) and (orientation:portrait),(min-width:600px) and (max-width:767px) and (min-height:501px){
   html body .wrap section#overview.wl .wl-top,html body .wrap section#overview.wl .wl-bot,html body .wrap main>section.sf-sum{padding-left:max(20px,calc((100% - 540px) / 2)) !important;padding-right:max(20px,calc((100% - 540px) / 2)) !important}
-  html body .wrap section#overview.wl .wl-vis{margin:0 calc(-1 * max(20px,calc((100vw - 540px) / 2))) !important}
+  html body .wrap section#overview.wl .wl-vis{margin:0 calc(-1 * max(20px,calc((var(--page-w, 100vw) - 540px) / 2))) !important}
 }
 
 /* 1) short portrait phones (e.g. 320 x 568): tighter spacing so the whole hero fits the first screen */

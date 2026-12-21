@@ -172,6 +172,9 @@ def render(text, route='/'):
                         .replace('{{extra}}', '\n    ' + partial('footer-email')))
     text = text.replace('<!--@footer-->', partial('footer').replace('{{extra}}', ''))
     text = text.replace('<!--@scripts-->', partial('scripts'))
+    # responsive.css (21 Dec 2026): shared component rules, loaded after every page's own styles.
+    if '</head>' in text and '/assets/css/responsive.css' not in text:
+        text = text.replace('</head>', '<link rel="stylesheet" href="/assets/css/responsive.css">\n</head>', 1)
     text = re.sub(r'<!--@illustration (\w+)-->', lambda m: illustration(m.group(1)), text)
     text = responsive_images(text, route)
     text = svh_fallback(text)

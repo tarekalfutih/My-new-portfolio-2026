@@ -81,6 +81,12 @@ a:focus-visible,button:focus-visible{outline:2px solid #1b3ac4;outline-offset:3p
 }
 /* 600–767px: this page keeps the 20px phone edge (no centred column), so the header does too. */
 @media (min-width:600px) and (max-width:767px){html body .wrap .hd{padding-left:20px !important;padding-right:9px !important}}
+/* Under 420px (21 Dec 2026): the Copy button moves under the address, which only breaks at the @. */
+@media (max-width:419px){
+  html body .cc-link,html body .cc-acts{grid-column:1 / -1 !important}
+  html body .cc-acts{padding-left:58px;justify-content:flex-start !important}
+  html body .cc-v{overflow-wrap:normal !important}
+}
 </style>
 </head>
 <body>
