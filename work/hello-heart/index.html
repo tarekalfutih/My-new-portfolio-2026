@@ -17,6 +17,10 @@ s.setProperty('--vw','19.2px');s.setProperty('--vh',H/z/100+'px');s.setProperty(
 else if(window.__z){window.__z=1;d.classList.remove('zm');['--z','--zi','--vw','--vh','--svh'].forEach(function(k){s.removeProperty(k)});}}
 function m(){var w=window.__z>1&&document.querySelector('.wrap');if(w){var c=parseFloat(getComputedStyle(w).width);if(c)window.__z=w.getBoundingClientRect().width/c;}}
 function g(){f();m();}f();addEventListener('resize',g);document.addEventListener('DOMContentLoaded',g);})();</script>
+<script>/* --sbw: scrollbar width (0 with overlay scrollbars). responsive.css: --page-w = full viewport width minus --sbw;
+   use var(--page-w), not the vw unit, for full-bleed layouts. */
+(function(){var d=document.documentElement;function b(){d.style.setProperty('--sbw',Math.max(0,innerWidth-d.clientWidth)+'px')}
+b();addEventListener('resize',b);document.addEventListener('DOMContentLoaded',b);addEventListener('load',b);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
@@ -187,6 +191,7 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 
 .hvx0:hover{background:#1c1b1a !important;color:#fff !important}
 </style>
+<link rel="stylesheet" href="/assets/css/responsive.css?v=79ff9b89">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

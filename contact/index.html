@@ -17,6 +17,10 @@ s.setProperty('--vw','19.2px');s.setProperty('--vh',H/z/100+'px');s.setProperty(
 else if(window.__z){window.__z=1;d.classList.remove('zm');['--z','--zi','--vw','--vh','--svh'].forEach(function(k){s.removeProperty(k)});}}
 function m(){var w=window.__z>1&&document.querySelector('.wrap');if(w){var c=parseFloat(getComputedStyle(w).width);if(c)window.__z=w.getBoundingClientRect().width/c;}}
 function g(){f();m();}f();addEventListener('resize',g);document.addEventListener('DOMContentLoaded',g);})();</script>
+<script>/* --sbw: scrollbar width (0 with overlay scrollbars). responsive.css: --page-w = full viewport width minus --sbw;
+   use var(--page-w), not the vw unit, for full-bleed layouts. */
+(function(){var d=document.documentElement;function b(){d.style.setProperty('--sbw',Math.max(0,innerWidth-d.clientWidth)+'px')}
+b();addEventListener('resize',b);document.addEventListener('DOMContentLoaded',b);addEventListener('load',b);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap">
@@ -103,7 +107,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #1b3ac4;outline-offset:3p
 }
 /* 600–767px: this page keeps the 20px phone edge (no centred column), so the header does too. */
 @media (min-width:600px) and (max-width:767px){html body .wrap .hd{padding-left:20px !important;padding-right:9px !important}}
+/* Under 420px (21 Dec 2026): the Copy button moves under the address, which only breaks at the @. */
+@media (max-width:419px){
+  html body .cc-link,html body .cc-acts{grid-column:1 / -1 !important}
+  html body .cc-acts{padding-left:58px;justify-content:flex-start !important}
+  html body .cc-v{overflow-wrap:normal !important}
+}
 </style>
+<link rel="stylesheet" href="/assets/css/responsive.css?v=79ff9b89">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
