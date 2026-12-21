@@ -149,7 +149,7 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
   .wrap section .rb-vframe{width:calc(100% + 40px) !important;max-width:none !important;margin:0 -20px !important;border-left:0 !important;border-right:0 !important}
 }
 /* Header edge = the content's 80px edge on desktop; 24px up to 900px like the content. */
-@media (min-width:901px){.cs-hd{--pad-x:80px}html body .cs-hd .cs-nav{padding-left:var(--pad-x) !important;padding-right:var(--pad-x) !important}}
+@media (min-width:901px){html body .cs-hd .cs-nav{padding-left:var(--pad-x) !important;padding-right:var(--pad-x) !important}}
 @media (min-width:861px) and (max-width:900px){html body .cs-bar{padding-left:24px;padding-right:24px}html body .cs-hd .cs-nav{padding-left:24px !important;padding-right:24px !important}}
 /* Hi-fi screenshot carousel (20 Dec 2026): laptops and bigger only (1025px and up); phones and iPads
    see the walkthrough video alone. */
@@ -162,11 +162,22 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 .rb-flow-l{font:600 11px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f}
 .rb-flow-s{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 15px/1.5 Archivo;color:#1c1b1a}
 @media (max-width:767px){.rb-flow{grid-template-columns:1fr}}
-/* Last band before Back to Top (21 Dec 2026): same spacing as the other project pages' final band
-   (56px, 32px up to 860px, 36px on phones); it was using the page's 88px section padding. */
-html body .wrap section#future{padding-top:56px !important;padding-bottom:56px !important}
-@media (max-width:860px){html body .wrap section#future{padding-top:32px !important;padding-bottom:32px !important}}
-@media (max-width:767px){html body .wrap section#future{padding-top:36px !important;padding-bottom:36px !important}}
+/* 2b spacing and widths (21 Dec 2026): same rules as Smart Fishing. Every section except the hero. */
+@media (min-width:1025px){
+  html body .wrap section.pad:not(.rb-hero){padding:56px !important}
+  html body .wrap section.pad:not(.rb-hero) .copy,html body .wrap section.pad:not(.rb-hero) .copy-lg{max-width:1040px}
+  html body .wrap section#after p{max-width:1040px !important}
+  html body .wrap .rb-fw{max-width:none !important}
+  html body .wrap .rb-car{margin:0 -40px !important}
+}
+@media (min-width:1440px){
+  html body .wrap section.pad:not(.rb-hero) .copy,html body .wrap section.pad:not(.rb-hero) .copy-lg{max-width:1120px}
+  html body .wrap section#after p{max-width:1120px !important}
+  html body .wrap section.pad:not(.rb-hero) .copy{font:400 17px/1.6 Archivo}
+}
+@media (min-width:768px) and (max-width:1024px){
+  html body .wrap section.pad:not(.rb-hero){padding:48px 32px !important}
+}
 </style>
 </head>
 <body>
