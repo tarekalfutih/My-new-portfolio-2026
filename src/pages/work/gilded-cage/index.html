@@ -176,8 +176,8 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 }
 /* symbols: phones and iPads */
 @media (max-width:1024px),(hover:none) and (pointer:coarse){.gc-res::before{content:"~\00a0"}.gc-res.ok::before{content:"\2713\00a0"}.gc-res.bad::before{content:"\2715\00a0"}}
-/* big screens only: text centred under each diamond (iPads and phones keep their own layout) */
-@media (min-width:1025px) and (hover:hover){.gc-dias li{text-align:center}.gc-dias .gc-dia{text-align:left}.gc-dias li>h3,.gc-dias li>p{max-width:340px;margin-left:auto;margin-right:auto;padding:0 16px;text-wrap:balance}}
+/* text centred under each diamond on iPads, laptops, desktops and big screens (phones keep their own layout) */
+@media (min-width:768px){.gc-dias li{text-align:center}.gc-dias .gc-dia{text-align:left}.gc-dias li>h3,.gc-dias li>p{max-width:340px;margin-left:auto;margin-right:auto;padding:0 16px;text-wrap:balance}}
 /* section tabs: 11 tabs fit in one row from 1180px */
 @media (min-width:1025px){.cs-tabs{gap:16px !important}}
 @media (min-width:1025px) and (max-width:1279px){.cs-tabs{gap:12px !important}.cs-tabs a{letter-spacing:.05em !important}}
