@@ -30,7 +30,7 @@ b();addEventListener('resize',b);document.addEventListener('DOMContentLoaded',b)
 <script src="/assets/js/cv-viewer.js?v=8855d733" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <title>Gilded Cage — Tarek Alfutih</title>
-<meta name="description" content="A short game about a fairy trapped inside a glass terrarium. It looks calm and cosy on the surface. Underneath, it&#x27;s a lot darker.">
+<meta name="description" content="A short, cosy video game about a fairy in a glass terrarium, with a dark story hidden inside its daily routine. Game UX/UI design, user testing and design decisions.">
 <style>
 @media (min-width:1281px) and (max-width:1679px){html,body{background:#fff !important}.wrap,.pg{max-width:none !important;border-left:0 !important;border-right:0 !important}}
 
@@ -64,22 +64,163 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 .gc-hero .gc-frame img.gc-crop{width:118.17% !important;height:122.48% !important;max-width:none !important;left:-9.09% !important;top:-13.31% !important}
 @media (max-width:767px){#loop .loop-strip{gap:36px !important;background:transparent !important;padding:0 0 8px}#loop .loop-strip figcaption{padding:10px 0 0 !important}}
 .gc-facts>div{padding:18px 20px;border-right:1px solid #3a3833}.gc-facts>div:last-child{border-right:0}
-@media (min-width:1025px){.gc-hero{height:calc(calc(100 * var(--svh, 1vh)) - var(--hdr,110px));min-height:560px}.gc-art{width:min(100%, calc((calc(100 * var(--svh, 1vh)) - var(--hdr,110px) - 300px) * 1.596)) !important}}
+@media (min-width:1025px){.gc-hero{min-height:max(560px,calc(calc(100 * var(--svh, 1vh)) - var(--hdr,110px)))}.gc-art{width:min(100%, calc((calc(100 * var(--svh, 1vh)) - var(--hdr,110px) - 300px) * 1.596)) !important}}
 @media (max-width:1024px){.gc-main{grid-template-columns:minmax(0,1fr) !important;row-gap:36px;padding:48px 32px !important}.gc-text,.gc-art{grid-column:auto !important}.gc-art{justify-self:stretch !important}.gc-facts{grid-template-columns:repeat(3,minmax(0,1fr)) !important;padding:0 12px !important}.gc-facts>div{border-bottom:1px solid #3a3833}}
-@media (max-width:767px){.gc-main{padding:40px 0 32px !important;row-gap:28px}.gc-hero h1{font-size:52px !important}.gc-hero p{font-size:17px !important}.gc-steps span{font-size:11px !important}.gc-facts{grid-template-columns:1fr 1fr !important;padding:0 !important}.gc-facts>div{padding:16px 12px 16px 0 !important;border-right:0 !important}.gc-facts>div:last-child{grid-column:1 / -1}.gc-hero .gc-steps{width:auto !important;margin:0 !important}}
-.m-only{display:none}
-.m-menu a{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #dcd9d4;font:600 20px/1 Archivo;letter-spacing:-.02em;color:#1c1b1a;text-decoration:none}
-.m-menu a:last-child{border-bottom:0}.m-menu a:active{background:#e5e9fb}.m-menu a:hover{text-decoration:none;color:#1c1b1a}
+@media (max-width:767px){.gc-main{padding:40px 0 32px !important;row-gap:28px}.gc-hero h1{font-size:52px !important}.gc-hero p{font-size:17px !important}.gc-hero .gc-ps p{font-size:16px !important}.gc-steps span{font-size:11px !important}.gc-facts{grid-template-columns:1fr 1fr !important;padding:0 !important}.gc-facts>div{padding:16px 12px 16px 0 !important;border-right:0 !important}.gc-facts>div:last-child{grid-column:1 / -1}.gc-hero .gc-steps{width:auto !important;margin:0 !important}}
+.gc-hero h1{font-size:min(80px,calc(10.5 * var(--vh, 1vh))) !important}
+.gc-ps{display:flex;flex-direction:column;gap:10px;border-top:1px solid #3a3833;padding-top:16px}
+.gc-hero .gc-ps p{font:400 16px/1.45 Archivo !important;color:#c9c6c0;margin:0}
+.gc-ps b{color:#fff;font-weight:700}
+.gc-p{font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0 0 16px}
+.gc-note{border-left:4px solid #8e7fc8;background:#f1eff9;padding:14px 18px;max-width:700px;margin:0 0 24px}
+.gc-note p{font:400 15px/1.55 Archivo;color:#1c1b1a;margin:0}
+.gc-note a{color:#122a8f;text-decoration:underline;text-underline-offset:3px}
+.gc-ic{display:inline-block;flex:none;width:calc(16px*var(--k));height:calc(16px*var(--k));background:url("/assets/img/gc-thought-icons.png") calc(var(--c)*-16px*var(--k)) calc(var(--r)*-16px*var(--k)) / calc(80px*var(--k)) calc(32px*var(--k)) no-repeat;image-rendering:pixelated}
+.gc-bub{position:relative;display:block;flex:none;width:110px;height:100px;background:url("/assets/img/gc-thought-bubble.png") 0 0 / 110px 100px no-repeat;image-rendering:pixelated}
+.gc-bub .gc-ic{position:absolute;left:15px;top:10px}
+.gc-icons{display:flex;flex-wrap:wrap;gap:16px;padding:12px 16px;width:fit-content;max-width:100%;margin-top:20px;background:#dfe9cf}
+.gc-cap{font:400 14px/1.5 Archivo;color:#6b6864;max-width:700px;margin:10px 0 0}
+.gc-rounds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #1c1b1a;margin-top:28px}
+.gc-rounds>li{padding:20px 24px 4px 0;list-style:none}
+.gc-rounds>li+li{border-left:1px solid #dcd9d4;padding-left:24px}
+.gc-rounds li{margin:0}.wrap .gc-rounds{padding:0;margin:28px 0 0}
+.gc-rounds h3{font:700 20px/1.25 Archivo;margin:0 0 14px}
+.gc-dl{margin:0}
+.gc-dl dt{font:700 13px/1.4 Archivo;color:#122a8f;margin:0 0 4px}
+.gc-dl dd{font:400 15px/1.6 Archivo;color:#1c1b1a;margin:0 0 16px}
+.gc-call{background:#e5e9fb;padding:20px 24px;margin-top:28px}
+.gc-call p{font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:760px;margin:0}
+@media (max-width:1024px){.gc-hero h1{font-size:64px !important}.gc-it{grid-template-columns:minmax(0,1fr);gap:24px}.gc-cmp{max-width:560px}}
+@media (min-width:768px) and (max-width:1024px){.gc-hero h1 br{display:none}.gc-hero .gc-main{padding:32px !important;row-gap:24px}.gc-ps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+@media (max-width:767px){
+  .gc-rounds{grid-template-columns:minmax(0,1fr)}
+  .gc-rounds>li,.gc-rounds>li+li{border-left:0;padding:20px 0 4px}.gc-rounds>li+li{border-top:1px solid #dcd9d4}
+  .gc-fnd{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gc-fnd li{padding:12px}.gc-cmp{gap:10px}
+}
+.wrap .gc-sprint{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.gc-sprint li{position:relative;background:#e5e9fb;padding:18px 20px 20px 34px;margin:0;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%,16px 50%)}
+.gc-sprint li:first-child{clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);padding-left:20px}
+.gc-sprint h3{font:700 18px/1.3 Archivo;color:#122a8f;margin:0 0 6px}
+.gc-sprint p{font:400 15px/1.5 Archivo;color:#1c1b1a;margin:0;padding-right:10px}
+@media (max-width:1024px){.wrap .gc-sprint{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gc-sprint li,.gc-sprint li:first-child{clip-path:none;padding:16px}}
+@media (max-width:767px){.wrap .gc-sprint{grid-template-columns:minmax(0,1fr)}}
+.gc-t15{font:400 15px/1.6 Archivo;color:#1c1b1a;margin:0 0 16px}
+.gc-pick{display:inline-block;margin-left:8px;padding:4px 8px;background:#1b3ac4;color:#fff;font:600 12px/1.2 Archivo;letter-spacing:.04em;vertical-align:middle}
+.gc-res{font:700 15px/1.3 Archivo;color:#1c1b1a;margin:0 0 8px;padding-left:10px;border-left:4px solid #a07400}
+.gc-res.ok{border-color:#2f7a3d}.gc-res.bad{border-color:#b3200b}
+.wrap .gc-dias{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.gc-dias li{margin:0;min-width:0}
+.gc-dia{position:relative;height:130px;display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-bottom:18px}
+.gc-dia svg{position:absolute;inset:0;width:100%;height:100%}
+.gc-dia span{position:relative;color:#fff;font:600 14px/1.2 Archivo;padding:0 12px}.gc-dia span:first-of-type{text-align:right}
+.gc-dias h3{font:700 18px/1.3 Archivo;margin:0 0 6px}.gc-dias li>h3,.gc-dias li>p{padding-right:28px}
+.gc-tab{width:100%;border-collapse:collapse;margin:28px 0 0;border-top:2px solid #1c1b1a}
+.gc-tab th,.gc-tab td{text-align:left;vertical-align:top;padding:14px 24px 14px 0;border-bottom:1px solid #dcd9d4;font:400 15px/1.55 Archivo;color:#1c1b1a;width:38%}
+.gc-tab thead th{font:700 13px/1.4 Archivo;color:#122a8f}.gc-tab th:first-child{width:24%}
+.gc-tab tbody th{font-weight:700;font-size:16px}
+@media (max-width:767px){.wrap .gc-dias{grid-template-columns:minmax(0,1fr);gap:20px}.gc-dia{height:110px}
+  .gc-tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gc-tab,.gc-tab tbody,.gc-tab tr,.gc-tab th,.gc-tab td{display:block;width:auto !important}
+  .gc-tab tr{padding:14px 0;border-bottom:1px solid #dcd9d4}.gc-tab tbody th,.gc-tab td{border:0;padding:0 0 8px}
+  .gc-tab td::before{content:attr(data-l);display:block;font:700 13px/1.4 Archivo;color:#122a8f}
+  #loop .gc-inter{padding-left:0 !important;padding-right:0 !important}}
+.gc-stp{display:flex;align-items:center;gap:14px;margin:48px 0 16px;padding-top:20px;border-top:2px solid #1c1b1a}
+.gc-stp span{flex:none;width:28px;height:28px;border-radius:50%;background:#ececea;color:#4a4744;font:700 12px/1 Archivo;display:inline-flex;align-items:center;justify-content:center}
+.gc-stp h3{font:700 22px/1.25 Archivo;letter-spacing:-.01em;margin:0}
+.gc-fnd{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wrap .gc-fnd{margin:20px 0 0;padding:0}
+.gc-fnd li{border:2px solid #1c1b1a;padding:16px;min-width:0;margin:0}
+.gc-fnd b{display:block;font:700 22px/1 Archivo;color:#b3200b;margin-bottom:10px}
+.wrap .gc-fnd p{font:500 15px/1.45 Archivo !important;color:#1c1b1a;margin:0}
+.gc-status{font:500 16px/1.5 Archivo;color:#b3200b;margin:0}
+.gc-it{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:28px 56px;align-items:center;padding:44px 0;border-top:1px solid #dcd9d4;max-width:1180px}
+.gc-it:first-of-type{border-top:0}.gc-it:last-of-type{padding-bottom:0}
+.gc-cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.gc-cmp figure{margin:0;min-width:0;display:flex;flex-direction:column}
+.wrap .gc-cmp figcaption{font:600 12px/1.3 Archivo !important;letter-spacing:.08em;text-transform:uppercase;color:#4a4744;margin:0 0 8px}
+.gc-cmp figure+figure figcaption{color:#122a8f}
+.gc-cmp .gc-say{font:500 14px/1.45 Archivo;color:#1c1b1a;margin:8px 0 0}
+.gc-pic{position:relative;aspect-ratio:4/3;background-color:#3f6320;background-repeat:no-repeat;image-rendering:pixelated;display:flex;align-items:center;justify-content:center;gap:8px;overflow:hidden}
+.gc-pic.pale{background-color:#dfe9cf;color:#1c1b1a;font:700 18px/1 Archivo}
+.gc-cor{position:absolute;--g:#fff;background:linear-gradient(var(--g),var(--g)) 0 0/14px 3px,linear-gradient(var(--g),var(--g)) 0 0/3px 14px,linear-gradient(var(--g),var(--g)) 100% 0/14px 3px,linear-gradient(var(--g),var(--g)) 100% 0/3px 14px,linear-gradient(var(--g),var(--g)) 0 100%/14px 3px,linear-gradient(var(--g),var(--g)) 0 100%/3px 14px,linear-gradient(var(--g),var(--g)) 100% 100%/14px 3px,linear-gradient(var(--g),var(--g)) 100% 100%/3px 14px;background-repeat:no-repeat}
+.gc-frames{display:grid;grid-template-columns:1fr 1fr;gap:4px;aspect-ratio:4/3}
+.gc-frames .gc-pic{aspect-ratio:auto}.gc-frames .gc-pic::after{content:"";position:absolute;inset:0;background:#000;opacity:var(--o)}
+.gc-num{font:600 12px/1.2 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f;margin:0 0 8px}
+.gc-it h3{font:700 20px/1.3 Archivo;letter-spacing:-.01em;margin:0 0 6px}
+.gc-ct{margin-top:14px;padding-left:12px;border-left:3px solid #b3200b}
+.gc-ct b{display:block;font:700 13px/1.4 Archivo;color:#b3200b;margin-bottom:2px}
+.gc-ct.s{border-left-color:#1b3ac4}.gc-ct.s b{color:#122a8f}
+.gc-ct p,.gc-why{font:400 16px/1.55 Archivo;color:#1c1b1a;margin:0}.gc-why{margin-top:16px}
+.gc-badge{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 10px;border:2px solid #1c1b1a;font:600 12px/1.3 Archivo;letter-spacing:.08em;text-transform:uppercase}
+.gc-badge::before{content:"";width:8px;height:8px;border:2px dashed #1c1b1a;border-radius:50%}
+.gc-art-s{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-top:20px}
+.gc-art-s>div{background-size:cover;border:1px solid #dcd9d4;height:64px;width:64px;image-rendering:pixelated}
+.gc-art-s>.menu{width:101px}
+@media (max-width:1024px){.gc-it{grid-template-columns:minmax(0,1fr);gap:24px}.gc-cmp{max-width:560px}.wrap .gc-fnd{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:767px){.wrap .gc-fnd{gap:8px}.gc-fnd li{padding:12px}.gc-cmp{gap:10px}.gc-it{padding:32px 0}.gc-pic .gc-bub{zoom:.8}.gc-pic.pale{gap:2px}.gc-pic.pale .gc-ic{zoom:.75}.gc-badge{letter-spacing:.04em}}
+.gc-comp{display:none}
+.gc-hero .gc-comp{font:400 15px/1.45 Archivo !important;color:#fff;border-left:3px solid #8e7fc8;padding-left:12px;margin:0}
+/* Computer game: phones and tablets (also large iPads with touch) get a message in place of the Play button */
+@media (max-width:1024px),(hover:none) and (pointer:coarse){.gc-comp{display:block}.dl-note{display:block !important;margin:0 0 16px !important;max-width:640px}.gc-play{display:none !important}.wrap .gc-copy{display:flex}}
+.gc-tg,.gc-copy{display:none}
+.gc-tg{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.gc-dots{display:none}
+.gc-copy{align-items:center;justify-content:center;width:100%;min-height:48px;background:#1b3ac4;color:#fff;border:0;border-radius:0;font:600 16px/1 Archivo;cursor:pointer}
+.gc-copied{font:500 15px/1.45 Archivo;color:#122a8f;margin:10px 0 0;min-height:22px;overflow-wrap:anywhere}
+.gc-tg:focus-visible,.gc-copy:focus-visible,.loop-strip:focus-visible{outline:3px solid #1b3ac4;outline-offset:-3px}
+@media (max-width:767px){
+  section[id]{scroll-margin-top:102px !important}
+  /* tap to open (gilded-cage.js) */
+  .gc-dt{display:none}
+  .gc-tg{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;font:700 16px/1.35 Archivo;color:#1c1b1a}
+  .gc-tg::after{content:"+";flex:none;width:20px;text-align:center;font:400 24px/1 Archivo;color:#122a8f}.gc-tg[aria-expanded="true"]::after{content:"\2013"}
+  .gc-acc.g[data-closed] td:last-child,.gc-acc.q[data-closed] td,.gc-acc[data-closed] .gc-more{display:none !important}
+  .gc-tab tr.gc-acc{padding:4px 0}.gc-acc.g td:nth-child(2)::before{content:none}.gc-tab .gc-acc th{padding:0}.gc-acc.g td:nth-child(2){margin-top:-6px;padding-right:32px}
+  .gc-acc.a{margin-top:16px;border-top:1px solid #dcd9d4;border-bottom:1px solid #dcd9d4}.gc-acc.a .gc-p{margin:0 0 14px !important}
+  .gc-rounds>li.gc-acc.t{padding:4px 0 !important}.gc-acc.t h3{margin:0}.gc-acc.t .gc-dl:not(.gc-more) dt{display:none}.gc-acc.t .gc-dl:not(.gc-more) dd{margin:-4px 0 12px;padding-right:32px}
+  .gc-acc.d{margin-top:14px;border-top:1px solid #dcd9d4}.gc-acc.d .gc-why{margin:0 0 14px}.gc-it .gc-badge{display:none}
+  /* goals and results as short rows */
+  #concept .gc-rounds>li,#understand .gc-rounds>li{padding:12px 0 !important}#concept .gc-rounds h3,#understand .gc-rounds h3{margin:0 0 2px}#concept .gc-t15,#understand .gc-t15{margin:0}
+  #testing .gc-rounds>li:has(.gc-res){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;padding:12px 0 !important}
+  #testing li:has(.gc-res) h3,#testing li:has(.gc-res) p{margin:0}#testing li:has(.gc-res) .gc-t15{grid-column:1/-1}
+  /* three diamonds in one row */
+  .wrap .gc-dias{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px}.gc-dias li{display:contents}
+  .gc-dia{grid-row:1;height:64px;margin:0 0 12px}.gc-dias li:nth-child(1) .gc-dia{grid-column:1}.gc-dias li:nth-child(2) .gc-dia{grid-column:2}.gc-dias li:nth-child(3) .gc-dia{grid-column:3}
+  .gc-dia span{font-size:0 !important;padding:0 10px}.gc-dia span::after{font:700 15px/1 Archivo}
+  .gc-dias li:nth-child(1) span:first-of-type::after{content:"1"}.gc-dias li:nth-child(1) span:last-of-type::after{content:"2"}.gc-dias li:nth-child(2) span:first-of-type::after{content:"3"}.gc-dias li:nth-child(2) span:last-of-type::after{content:"4"}.gc-dias li:nth-child(3) span:first-of-type::after{content:"5"}.gc-dias li:nth-child(3) span:last-of-type::after{content:"6"}
+  .gc-dias li>h3,.gc-dias li>p{grid-column:1/-1;padding:0 0 0 44px;position:relative}.gc-dias li>h3{border-top:1px solid #dcd9d4;padding-top:12px;margin:0 0 2px}.gc-dias li>p{margin:0 0 12px}
+  .gc-dias li>h3::before{position:absolute;left:0;color:#122a8f}.gc-dias li:nth-child(1)>h3::before{content:"1\2013 2"}.gc-dias li:nth-child(2)>h3::before{content:"3\2013 4"}.gc-dias li:nth-child(3)>h3::before{content:"5\2013 6"}
+  /* swipe */
+  #loop .loop-strip{display:flex !important;gap:10px !important;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0 -20px;padding:0 20px !important;scroll-padding:0 20px}
+  #loop .loop-strip::-webkit-scrollbar{display:none}#loop .loop-strip figure{flex:0 0 calc(100% - 28px);min-width:0;scroll-snap-align:center}
+  .gc-dots{display:flex;justify-content:center;gap:8px;margin:8px 0 24px}.gc-dots i{width:8px;height:8px;border-radius:4px;background:#a8a5a1}.gc-dots i[data-on="true"]{width:36px;background:#1b3ac4}
+  #loop>.pad:first-child{padding-left:0 !important;padding-right:0 !important}
+  .wrap .gc-icons{display:grid;grid-template-columns:repeat(5,32px);justify-content:space-between;width:100%}
+  .wrap .gc-sprint{grid-template-columns:repeat(2,minmax(0,1fr))}.gc-sprint li,.gc-sprint li:first-child{padding:12px}.gc-sprint p{padding:0}
+  #contribution .gc-p{border-top:1px solid #dcd9d4;padding-top:12px;margin:0 0 12px !important}#contribution .gc-p:first-of-type{border:0;padding:0}#contribution .gc-p strong{display:block;color:#1c1b1a}
+  .gc-stp{margin-top:36px}.gc-of{text-transform:none;letter-spacing:0}
+}
+/* symbols: phones and iPads */
+@media (max-width:1024px),(hover:none) and (pointer:coarse){.gc-res::before{content:"~\00a0"}.gc-res.ok::before{content:"\2713\00a0"}.gc-res.bad::before{content:"\2715\00a0"}}
+/* section tabs: 11 tabs fit in one row from 1180px */
+@media (min-width:1025px){.cs-tabs{gap:16px !important}}
+@media (min-width:1025px) and (max-width:1279px){.cs-tabs{gap:12px !important}.cs-tabs a{letter-spacing:.05em !important}}
+@media (min-width:768px){.gc-copy{width:auto;padding:0 28px;font-size:14px;letter-spacing:.02em}}
+/* iPad upright */
+@media (min-width:768px) and (max-width:1024px){
+  #loop .loop-strip{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
+  .gc-hero .gc-facts{grid-template-columns:repeat(6,minmax(0,1fr)) !important}.gc-facts>div{grid-column:span 2}
+  .gc-facts>div:nth-child(5){order:1;border-right:0}.gc-facts>div:nth-child(3),.gc-facts>div:nth-child(4){order:2;grid-column:span 3;border-bottom:0}.gc-facts>div:nth-child(4){border-right:0}
+  .gc-it{grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start;padding:32px 0}.gc-cmp{grid-template-columns:minmax(0,1fr);max-width:none}
+  #contribution{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:28px}#contribution>*{grid-column:1/-1}
+  #contribution>.gc-p:nth-of-type(n+2):nth-of-type(-n+4){grid-column:auto;font-size:15px;color:#1c1b1a;margin:8px 0 0 !important;padding-top:14px;border-top:2px solid #1c1b1a}#contribution>.gc-p strong{display:block;font-size:16px;margin-bottom:4px}
+}
+@media (min-width:768px){.gc-of{display:none}}
 @media (max-width:767px){
   html,body{overflow-x:clip;overscroll-behavior-x:none}
   .wrap{border-left:0 !important;border-right:0 !important;overflow-x:clip}
-  .cs-top{height:56px;padding:0 6px 0 20px !important;flex-wrap:nowrap !important;gap:12px !important;border-bottom:0 !important}
-  .cs-top>a:first-child{font-size:17px !important;min-height:44px;display:inline-flex;align-items:center}
-  .cs-links,.cs-cv,.cs-tabs{display:none !important}
-  .cs-back{order:-1;display:inline-flex !important;align-items:center;justify-content:center;width:44px;height:44px;flex:none;margin-left:-12px;border-right:1px solid #dcd9d4;color:#1c1b1a !important}.cs-back-t,.cs-back-a{display:none !important}.cs-back-c{display:block !important}
-  .m-only{display:flex !important}
   section[id]{scroll-margin-top:64px}
-  .wrap>:where(main)>section,.pad{padding-left:20px !important;padding-right:20px !important}
+  .wrap>main>section,.pad{padding-left:20px !important;padding-right:20px !important}
   .pad{padding-top:36px !important;padding-bottom:36px !important}
   .lbl{font-size:11px !important;letter-spacing:.14em !important}
   h1.h1r{font-size:30px !important;line-height:1.08 !important;margin-bottom:12px !important}
@@ -92,28 +233,34 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
   .facts>div>div:last-child{font-size:14px !important}
   .wrap section [style*="grid-template-columns"]:not(.facts):not(.m-keep),.two,.three,.g2,.g3,.grid2,.grid3,.hero-split,.findings-grid{grid-template-columns:minmax(0,1fr) !important}
   .wrap section [style*="grid-column"]{grid-column:auto !important}
-  .wrap section [style*="display:flex"]:not(.m-keep){flex-wrap:wrap}
+  .wrap section [style*="display: flex"]:not(.m-keep){flex-wrap:wrap}
   .wrap section [style*="width:"]:not(.m-keep){max-width:100%}
   .wrap img,.wrap video,.wrap img{max-width:100%}
   .wrap section a[href$=".pdf"]{display:none !important}
-  .dl-note{display:block !important;margin-bottom:16px !important}
+  .dl-note{display:block !important}
 }
 @media (max-width:767px){
   .wrap section div:has(> img):not(.m-keep),.wrap section div:has(> video):not(.m-keep),.wrap section div:has(> .vc > video):not(.m-keep),.wrap section div:has(> img):not(.m-keep){width:calc(100% + 40px) !important;max-width:none !important;margin-left:-20px !important;margin-right:-20px !important}
   .wrap section img,.wrap section video,.wrap section img{width:100% !important;max-width:none !important}
-  .wrap section p[style*="#75726e"],.wrap section p[style*="#4a4744"]:not(:first-of-type){display:none !important}
+  .wrap section p[style*="rgb(117, 114, 110)"],.wrap section p[style*="rgb(74, 71, 68)"]:not(:first-of-type){display:none !important}
 }
-
-.hvx0:hover{background:#1c1b1a !important;color:#fff !important}
-/* Play the game (solid blue) and the report (light blue, dashed): laptops and desktops only. Phones
-   and tablets get the dl-note instead of both buttons. */
-@media (max-width:1024px),(hover:none) and (pointer:coarse){.dl-row{display:none !important}.dl-note{display:block !important;margin-bottom:16px !important}}
+.wrap section .gc-fit{width:100% !important;margin:0 !important}.wrap section .gc-fit img{width:97.72% !important;max-width:none !important}
+/* Phone section bar: same as Smart Fishing */
+.m-secbar{display:none}
+@media (max-width:767px){
+  .m-secbar{display:block;position:relative;border-top:1px solid #dcd9d4}
+  .m-sec-btn{display:flex;width:100%;height:44px;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;background:#e5e9fb;border:0;cursor:pointer;font:600 12px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#122a8f;text-align:left}
+  .m-sec-t{display:inline-flex;align-items:center;gap:6px;letter-spacing:.04em;text-transform:none;font-size:13px;flex:none}
+  .m-sec-btn[aria-expanded="true"] .m-sec-chev{transform:rotate(180deg)}
+  .m-sec-list{position:absolute;left:0;right:0;top:100%;background:#fff;border-top:2px solid #1c1b1a;border-bottom:2px solid #1c1b1a;display:flex;flex-direction:column;z-index:6;max-height:calc(100dvh - var(--hdr,100px));overflow-y:auto}
+  .m-sec-list a{min-height:48px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid #dcd9d4;font:600 15px/1.2 Archivo;color:#1c1b1a;text-decoration:none}
+  .m-sec-list a[aria-current="location"]{color:#122a8f;background:#e5e9fb}
+}
 .gc-play:hover,.gc-play:focus-visible{background:#4561dc !important;border-color:#4561dc !important;color:#fff !important;text-decoration:none !important}
 .gc-play:active{background:#122a8f !important;border-color:#122a8f !important}
 .gc-report:hover,.gc-report:focus-visible{background:#d6ddf7 !important;color:#122a8f !important;text-decoration:none !important}
 .gc-report:active{background:#c4cff3 !important}
 .gc-play:focus-visible,.gc-report:focus-visible{outline:2px solid #0b1a5c;outline-offset:2px}
-.wrap section .gc-fit{width:100% !important;margin:0 !important}.wrap section .gc-fit img{width:97.72% !important;max-width:none !important}
 </style>
 <link rel="stylesheet" href="/assets/css/responsive.css?v=79ff9b89">
 </head>
@@ -138,140 +285,290 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
     <script src="/assets/js/nav-back.js?v=30317fb7" defer></script>
     <script src="/assets/js/section-spy.js?v=ce71177b" defer></script>
     <nav aria-label="Sections" class="cs-nav cs-tabs" style="display:flex;gap:20px;padding:12px 56px;overflow-x:auto;white-space:nowrap">
-<a href="#intro" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">Intro</a>
-<a href="#facts" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">Facts</a>
-<a href="#concept" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">01 Concept</a>
-<a href="#loop" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">02 Loop</a>
-<a href="#motion" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">03 In motion</a>
-<a href="#contribution" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">04 Contribution</a>
-<a href="#testing" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">05 Testing</a>
-<a href="#play" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">06 Play it</a>
-<a href="#learned" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">07 Learned</a>
+<a href="#motion" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">01 Outcome</a>
+<a href="#concept" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">02 Challenge</a>
+<a href="#process" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">03 Process</a>
+<a href="#understand" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">04 Understand</a>
+<a href="#loop" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">05 Design</a>
+<a href="#agile" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">06 Prototype</a>
+<a href="#testing" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">07 Validate</a>
+<a href="#decisions" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">08 Iterate</a>
+<a href="#contribution" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">09 My role</a>
+<a href="#play" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">10 Play it</a>
+<a href="#learned" style="font:600 11px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#75726e">11 Learned</a>
 </nav>
+    <div class="m-secbar">
+      <button type="button" class="m-sec-btn" aria-expanded="false" aria-controls="m-sec-list" data-sec-btn><span class="m-sec-cur">01 / 11 · Outcome</span><span class="m-sec-t">Sections <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true" class="m-sec-chev"><path d="M6 9l6 6 6-6"></path></svg></span></button>
+      <nav id="m-sec-list" class="m-sec-list" aria-label="Jump to a section" hidden>
+        <a href="#motion">01 Outcome</a>
+        <a href="#concept">02 Challenge</a>
+        <a href="#process">03 Process</a>
+        <a href="#understand">04 Understand</a>
+        <a href="#loop">05 Design</a>
+        <a href="#agile">06 Prototype</a>
+        <a href="#testing">07 Validate</a>
+        <a href="#decisions">08 Iterate</a>
+        <a href="#contribution">09 My role</a>
+        <a href="#play">10 Play it</a>
+        <a href="#learned">11 Learned</a>
+      </nav>
+    </div>
   </header>
 
   <main id="main">
 
-<section class="rule gc-hero" data-ref="hero" id="intro" style="background:#0e0d0b;color:#fff;display:flex;flex-direction:column;overflow:hidden">
-<div class="gc-main" style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:clamp(32px,calc(6 * var(--vh, 1vh)),72px) 56px">
-<div class="gc-text" style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:20px;min-width:0">
-<div style="display:flex;align-items:center;gap:14px"><span style="width:40px;height:3px;background:#8e7fc8;flex:none"></span><span style="font:600 12px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#b9b5ad">Game design</span></div>
-<h1 style="font:400 80px/.95 Silkscreen,Archivo,sans-serif;letter-spacing:.01em;margin:0;color:#fff">Gilded<br/>Cage</h1>
-<p style="font:400 19px/1.45 Archivo;color:#c9c6c0;margin:0;text-wrap:pretty">A short game about a fairy trapped inside a glass terrarium. It looks calm and cosy on the surface. Underneath, it's a lot darker.</p>
-</div>
-<div class="gc-art" style="grid-column:6 / span 7;justify-self:end;width:100%;min-width:0;display:flex;flex-direction:column;gap:14px">
-<div class="gc-frame" style="position:relative;aspect-ratio:2559/1603;width:100%;background:#000;overflow:hidden">
-<img width="3024" height="1964" alt="The fairy waters a flower" class="gc-crop" src="/assets/img/watering-plants.png" srcset="/assets/img/opt/watering-plants-480.webp 480w, /assets/img/opt/watering-plants-800.webp 800w, /assets/img/opt/watering-plants-1200.webp 1200w, /assets/img/opt/watering-plants-1600.webp 1600w, /assets/img/opt/watering-plants-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" style="position:absolute;width:118.17%;height:122.48%;left:-9.09%;top:-13.31%;max-width:none;display:block;transition:opacity .7s ease;opacity:1"/>
-<img width="3024" height="1964" alt="The fairy eats a fruit from the flower" class="gc-crop" src="/assets/img/eating-graps.png" srcset="/assets/img/opt/eating-graps-480.webp 480w, /assets/img/opt/eating-graps-800.webp 800w, /assets/img/opt/eating-graps-1200.webp 1200w, /assets/img/opt/eating-graps-1600.webp 1600w, /assets/img/opt/eating-graps-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" style="position:absolute;width:118.17%;height:122.48%;left:-9.09%;top:-13.31%;max-width:none;display:block;transition:opacity .7s ease;opacity:0"/>
-<img width="2534" height="1600" alt="The fairy finds the hidden flower" src="/assets/img/discover-the-hidden-plant-4ebf7c9c.png" srcset="/assets/img/opt/discover-the-hidden-plant-4ebf7c9c-480.webp 480w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-800.webp 800w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1200.webp 1200w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1600.webp 1600w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-2400.webp 2400w" sizes="(max-width: 560px) 111vw, (max-width: 900px) 92vw, (max-width: 1280px) 52vw, 765px" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease;opacity:0"/>
-</div>
-<div class="m-keep gc-steps" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
-<div data-gc-step="" style="display:flex;flex-direction:column;gap:8px"><div style="height:4px;background:#8e7fc8;transition:background .4s"></div><span style="font:600 12px/1.2 Archivo;letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:color .4s">1 · Water</span></div>
+<section class="rule gc-hero" id="intro" data-ref="hero" style="background:#0e0d0b;color:#fff;display:flex;flex-direction:column">
+  <div class="gc-main" style="flex:1;min-height:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center;padding:clamp(24px,calc(5 * var(--vh, 1vh)),72px) 56px">
+    <div class="gc-text" style="grid-column:1 / span 4;display:flex;flex-direction:column;gap:20px;min-width:0">
+      <div style="display:flex;align-items:center;gap:14px"><span style="width:40px;height:3px;background:#8e7fc8;flex:none"></span><span style="font:600 12px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#b9b5ad">Video game design · Course project</span></div>
+      <h1 style="font:400 80px/.95 Silkscreen,Archivo,sans-serif;letter-spacing:.01em;margin:0;color:#fff">Gilded <br>Cage</h1>
+      <p style="font:400 19px/1.45 Archivo;color:#fff;margin:0;text-wrap:pretty">A short, cosy video game about a fairy in a glass terrarium, with a dark story hidden inside its daily routine.</p>
+      <p style="font:400 16px/1.45 Archivo;color:#c9c6c0;margin:0;text-wrap:pretty">Made in the Chalmers course Game Development Project.</p>
+      <p class="gc-comp"><strong>This is a computer game.</strong> To play it, open this page on a laptop or desktop.</p>
+    </div>
+    <div class="gc-art" style="grid-column:6 / span 7;justify-self:end;width:100%;min-width:0;display:flex;flex-direction:column;gap:14px">
+      <div class="gc-frame" style="position:relative;aspect-ratio:2559/1603;width:100%;background:#000;overflow:hidden">
+        <img width="3024" height="1964" class="gc-crop" src="/assets/img/watering-plants.png" srcset="/assets/img/opt/watering-plants-480.webp 480w, /assets/img/opt/watering-plants-800.webp 800w, /assets/img/opt/watering-plants-1200.webp 1200w, /assets/img/opt/watering-plants-1600.webp 1600w, /assets/img/opt/watering-plants-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" alt="The fairy waters a flower" style="position:absolute;width:118.17%;height:122.48%;left:-9.09%;top:-13.31%;max-width:none;display:block;transition:opacity .7s ease;opacity:1">
+        <img width="3024" height="1964" class="gc-crop" src="/assets/img/eating-graps.png" srcset="/assets/img/opt/eating-graps-480.webp 480w, /assets/img/opt/eating-graps-800.webp 800w, /assets/img/opt/eating-graps-1200.webp 1200w, /assets/img/opt/eating-graps-1600.webp 1600w, /assets/img/opt/eating-graps-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" alt="The fairy eats a fruit from the flower" style="position:absolute;width:118.17%;height:122.48%;left:-9.09%;top:-13.31%;max-width:none;display:block;transition:opacity .7s ease;opacity:0">
+        <img width="2534" height="1600" src="/assets/img/discover-the-hidden-plant-4ebf7c9c.png" srcset="/assets/img/opt/discover-the-hidden-plant-4ebf7c9c-480.webp 480w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-800.webp 800w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1200.webp 1200w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1600.webp 1600w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-2400.webp 2400w" sizes="(max-width: 560px) 111vw, (max-width: 900px) 92vw, (max-width: 1280px) 52vw, 765px" alt="The fairy finds the hidden flower" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:opacity .7s ease;opacity:0">
+      </div>
+      <div class="m-keep gc-steps" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px">
+        <div data-gc-step="" style="display:flex;flex-direction:column;gap:8px"><div style="height:4px;background:#8e7fc8;transition:background .4s"></div><span style="font:600 12px/1.2 Archivo;letter-spacing:.06em;text-transform:uppercase;color:#fff;transition:color .4s">1 · Water</span></div>
 <div data-gc-step="" style="display:flex;flex-direction:column;gap:8px"><div style="height:4px;background:#2a2824;transition:background .4s"></div><span style="font:600 12px/1.2 Archivo;letter-spacing:.06em;text-transform:uppercase;color:#8b8880;transition:color .4s">2 · Eat</span></div>
 <div data-gc-step="" style="display:flex;flex-direction:column;gap:8px"><div style="height:4px;background:#2a2824;transition:background .4s"></div><span style="font:600 12px/1.2 Archivo;letter-spacing:.06em;text-transform:uppercase;color:#8b8880;transition:color .4s">3 · Find the different one</span></div>
-</div>
-</div>
-</div>
-<div class="m-keep gc-facts" id="facts" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #3a3833;padding:0 36px">
-<div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">My role</div><div style="font:600 15px/1.35 Archivo">UX, illustration &amp; visual design</div></div>
-<div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Team &amp; time</div><div style="font:600 15px/1.35 Archivo">6 people, 8 weeks</div></div>
-<div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Process</div><div style="font:600 15px/1.35 Archivo">Triple diamond, MoSCoW, Scrum</div></div>
-<div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Tools</div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;font:600 15px/1 Archivo"><svg aria-label="Godot Engine logo" height="24" role="img" style="flex:none" viewbox="0 0 24 24" width="24"><path d="M9.5598.683c-1.096.244-2.1812.5831-3.1983 1.0951.023.8981.081 1.7582.199 2.6323-.395.253-.81.47-1.178.766-.375.288-.7581.564-1.0971.9011-.6781-.448-1.3962-.869-2.1352-1.2411C1.3532 5.6934.608 6.6186 0 7.6546c.458.7411.936 1.4352 1.4521 2.0942h.014v6.3565c.012 0 .023 0 .035.003l3.8963.376c.204.02.364.184.378.3891l.12 1.7201 3.3994.242.234-1.587c.03-.206.207-.358.415-.358h4.1114c.208 0 .385.152.415.358l.234 1.587 3.3993-.242.12-1.72a.4196.4196 0 01.378-.3891l3.8954-.376c.012 0 .023-.003.035-.003v-.5071h.002V9.7498h.014c.516-.659.994-1.3531 1.4521-2.0942-.608-1.036-1.3541-1.9611-2.1512-2.8192-.739.372-1.4571.793-2.1352 1.2411-.339-.337-.721-.613-1.096-.901-.369-.296-.7841-.5131-1.1781-.7661.117-.8741.175-1.7342.199-2.6323-1.0171-.512-2.1012-.851-3.1983-1.095-.438.736-.838 1.533-1.1871 2.3121-.414-.069-.829-.094-1.2461-.099h-.016c-.417.005-.832.03-1.2461.099-.349-.779-.749-1.576-1.1881-2.3121l.001-.001zM6.4765 9.9889c1.2971 0 2.3492 1.0511 2.3492 2.3482s-1.052 2.3482-2.3492 2.3482c-1.296 0-2.3482-1.051-2.3482-2.3482 0-1.297 1.0511-2.3482 2.3482-2.3482zm11.049 0c1.296 0 2.3482 1.0511 2.3482 2.3482s-1.0511 2.3482-2.3482 2.3482-2.3492-1.051-2.3492-2.3482c0-1.297 1.051-2.3482 2.3492-2.3482zm-10.824.9301c-.861 0-1.559.698-1.559 1.5591s.698 1.5582 1.559 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5591-1.559zm10.598 0c-.8611 0-1.5582.698-1.5582 1.5591s.697 1.5582 1.5581 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5592-1.559zm-5.2985.453c.417 0 .757.308.757.6871v2.1622c0 .379-.339.687-.757.687s-.756-.308-.756-.687V12.059c0-.379.339-.687.756-.687zM1.4601 16.9464c.002.377.006.789.006.871 0 3.7014 4.6944 5.4795 10.5269 5.5005h.014c5.8325-.02 10.5259-1.7991 10.5259-5.5004 0-.084.005-.495.007-.871l-3.5023.338-.121 1.729a.421.421 0 01-.389.3901l-4.1814.296a.4203.4203 0 01-.415-.358l-.238-1.6141h-3.3863l-.238 1.6141a.4192.4192 0 01-.4451.357l-4.1513-.296c-.208-.015-.375-.181-.389-.389l-.12-1.7292-3.5044-.337z" fill="#478CBF"></path></svg>Godot</span><span style="display:flex;align-items:center;gap:8px;font:600 15px/1 Archivo"><svg aria-label="Aseprite logo" height="22" role="img" style="flex:none" viewbox="0 0 24 24" width="22"><path d="M4.006 0v1.6h15.988V0zm15.988 1.6v1.6h1.6V1.6zm1.6 1.6v14.4h-1.6v1.6H4.006v-1.6h-1.6V3.2H.809v17.6h1.599v1.6h1.599V24h15.988v-1.6h1.6v-1.6h1.598V3.2zm-19.187 0h1.599V1.6h-1.6zm4.796 3.2v6.4h1.6V6.4zm7.995 0v6.4h1.599V6.4z" fill="#9fb3bf"></path></svg>Aseprite</span></div></div>
-<div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Year</div><div style="font:600 15px/1.35 Archivo">2025</div></div>
-</div>
+      </div>
+    </div>
+  </div>
+  <div class="m-keep gc-facts" id="facts" style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #3a3833;padding:0 36px">
+    <div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">My role</div><div style="font:600 15px/1.35 Archivo">Game UX/UI Designer</div></div>
+    <div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Team &amp; time</div><div style="font:600 15px/1.35 Archivo">6 people, 8 weeks</div></div>
+    <div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Process</div><div style="font:600 15px/1.35 Archivo">Triple diamond, Agile (Scrum), playtesting</div></div>
+    <div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Tools</div><div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><span style="display:flex;align-items:center;gap:8px;font:600 15px/1 Archivo"><svg width="24" height="24" viewBox="0 0 24 24" role="img" aria-label="Godot Engine logo" style="flex:none"><path fill="#478CBF" d="M9.5598.683c-1.096.244-2.1812.5831-3.1983 1.0951.023.8981.081 1.7582.199 2.6323-.395.253-.81.47-1.178.766-.375.288-.7581.564-1.0971.9011-.6781-.448-1.3962-.869-2.1352-1.2411C1.3532 5.6934.608 6.6186 0 7.6546c.458.7411.936 1.4352 1.4521 2.0942h.014v6.3565c.012 0 .023 0 .035.003l3.8963.376c.204.02.364.184.378.3891l.12 1.7201 3.3994.242.234-1.587c.03-.206.207-.358.415-.358h4.1114c.208 0 .385.152.415.358l.234 1.587 3.3993-.242.12-1.72a.4196.4196 0 01.378-.3891l3.8954-.376c.012 0 .023-.003.035-.003v-.5071h.002V9.7498h.014c.516-.659.994-1.3531 1.4521-2.0942-.608-1.036-1.3541-1.9611-2.1512-2.8192-.739.372-1.4571.793-2.1352 1.2411-.339-.337-.721-.613-1.096-.901-.369-.296-.7841-.5131-1.1781-.7661.117-.8741.175-1.7342.199-2.6323-1.0171-.512-2.1012-.851-3.1983-1.095-.438.736-.838 1.533-1.1871 2.3121-.414-.069-.829-.094-1.2461-.099h-.016c-.417.005-.832.03-1.2461.099-.349-.779-.749-1.576-1.1881-2.3121l.001-.001zM6.4765 9.9889c1.2971 0 2.3492 1.0511 2.3492 2.3482s-1.052 2.3482-2.3492 2.3482c-1.296 0-2.3482-1.051-2.3482-2.3482 0-1.297 1.0511-2.3482 2.3482-2.3482zm11.049 0c1.296 0 2.3482 1.0511 2.3482 2.3482s-1.0511 2.3482-2.3482 2.3482-2.3492-1.051-2.3492-2.3482c0-1.297 1.051-2.3482 2.3492-2.3482zm-10.824.9301c-.861 0-1.559.698-1.559 1.5591s.698 1.5582 1.559 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5591-1.559zm10.598 0c-.8611 0-1.5582.698-1.5582 1.5591s.697 1.5582 1.5581 1.5582c.8611 0 1.5592-.698 1.5592-1.5582 0-.86-.697-1.559-1.5592-1.559zm-5.2985.453c.417 0 .757.308.757.6871v2.1622c0 .379-.339.687-.757.687s-.756-.308-.756-.687V12.059c0-.379.339-.687.756-.687zM1.4601 16.9464c.002.377.006.789.006.871 0 3.7014 4.6944 5.4795 10.5269 5.5005h.014c5.8325-.02 10.5259-1.7991 10.5259-5.5004 0-.084.005-.495.007-.871l-3.5023.338-.121 1.729a.421.421 0 01-.389.3901l-4.1814.296a.4203.4203 0 01-.415-.358l-.238-1.6141h-3.3863l-.238 1.6141a.4192.4192 0 01-.4451.357l-4.1513-.296c-.208-.015-.375-.181-.389-.389l-.12-1.7292-3.5044-.337z"></path></svg>Godot</span><span style="display:flex;align-items:center;gap:8px;font:600 15px/1 Archivo"><svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="Aseprite logo" style="flex:none"><path fill="#9fb3bf" d="M4.006 0v1.6h15.988V0zm15.988 1.6v1.6h1.6V1.6zm1.6 1.6v14.4h-1.6v1.6H4.006v-1.6h-1.6V3.2H.809v17.6h1.599v1.6h1.599V24h15.988v-1.6h1.6v-1.6h1.598V3.2zm-19.187 0h1.599V1.6h-1.6zm4.796 3.2v6.4h1.6V6.4zm7.995 0v6.4h1.599V6.4z"></path></svg>Aseprite</span></div></div>
+    <div><div style="font:600 11px/1 Archivo;letter-spacing:.18em;text-transform:uppercase;color:#8b8880;margin-bottom:6px">Year</div><div style="font:600 15px/1.35 Archivo">2025</div></div>
+  </div>
 </section>
-<section class="pad rule" id="concept">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">01</span><span>The concept</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Cosy on top, dystopian underneath</h2>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0 0 16px;text-wrap:pretty">Gilded Cage mixes two genres: cosy games, which are calm and relaxing, and dystopian games, which hide something darker. We wanted a game that feels comforting at first, then slowly reveals it isn't what it looked like.</p>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0;text-wrap:pretty">The fairy lives inside a glass terrarium — the Cage. Everything inside is green and cosy. But she's trapped, and has lost hope of getting out. We looked at games like Stardew Valley for the cosy farming feel, and Blackwell Fishing for a short loop with a dark side you can easily miss if you're not paying attention.</p>
-</section>
-<!-- The loop, told as a sequence with the three real screenshots -->
-<section class="rule" id="loop">
-<div class="pad" style="padding-bottom:24px">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">02</span><span>The loop</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Water the flowers, live the day, repeat</h2>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0;text-wrap:pretty">Each day the fairy waters a flower, eats a fruit from it, then rests on a bench. Small and repeatable — until she finds the one flower that's different. Watering and eating from that one ends the game, and shows what the cosy loop was really hiding.</p>
-</div>
-<div class="loop-strip" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#dcd9d4">
-<figure style="margin:0;background:#fff">
-<img width="3024" height="1964" alt="Fairy watering the flowers" src="/assets/img/watering-plants.png" srcset="/assets/img/opt/watering-plants-480.webp 480w, /assets/img/opt/watering-plants-800.webp 800w, /assets/img/opt/watering-plants-1200.webp 1200w, /assets/img/opt/watering-plants-1600.webp 1600w, /assets/img/opt/watering-plants-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" style="width:100%;display:block;height:auto;aspect-ratio:4/3;object-fit:cover"/>
-<figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#75726e;padding:12px 16px">1 · Water</figcaption>
-</figure>
-<figure style="margin:0;background:#fff">
-<img width="3024" height="1964" alt="Fairy eating a fruit" src="/assets/img/eating-graps.png" srcset="/assets/img/opt/eating-graps-480.webp 480w, /assets/img/opt/eating-graps-800.webp 800w, /assets/img/opt/eating-graps-1200.webp 1200w, /assets/img/opt/eating-graps-1600.webp 1600w, /assets/img/opt/eating-graps-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" style="width:100%;display:block;height:auto;aspect-ratio:4/3;object-fit:cover"/>
-<figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#75726e;padding:12px 16px">2 · Eat</figcaption>
-</figure>
-<figure style="margin:0;background:#fff">
-<div class="gc-fit m-keep" style="position:relative;width:100%;aspect-ratio:4/3;background:#000;overflow:hidden"><img width="2534" height="1600" alt="Fairy finds the hidden flower" src="/assets/img/discover-the-hidden-plant-4ebf7c9c.png" srcset="/assets/img/opt/discover-the-hidden-plant-4ebf7c9c-480.webp 480w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-800.webp 800w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1200.webp 1200w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1600.webp 1600w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-2400.webp 2400w" sizes="(max-width: 560px) 111vw, (max-width: 900px) 92vw, (max-width: 1280px) 52vw, 765px" style="position:absolute;left:1.12%;top:10.85%;width:97.72%;height:81.65%;object-fit:cover;display:block;max-width:none"/></div>
-<figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#b8232f;padding:12px 16px">3 · Find the different one</figcaption>
-</figure>
-</div>
-</section>
-<!-- Video demo -->
+
 <section class="pad rule" id="motion">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">03</span><span>See it in motion</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">A first look at the game</h2>
-<div style="background:#000;max-width:860px">
-<video controls="controls" playsinline="playsinline" poster="/assets/video/gilded-cage-gameplay-poster.webp?v=03ff0673" src="/assets/video/gilded-cage-gameplay-loud.mp4?v=61e40120" style="width:100%;display:block"></video>
-</div>
-<p style="font:400 13px/1.5 Archivo;color:#75726e;max-width:640px;margin:12px 0 0">Short clip for now — full gameplay video coming during coding.</p>
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">01</span><span>The outcome</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">A first look at the game</h2>
+  <div style="background:#000;max-width:860px">
+    <video controls="controls" playsinline="playsinline" poster="/assets/video/gilded-cage-gameplay-poster.webp?v=03ff0673" src="/assets/video/gilded-cage-gameplay-loud.mp4?v=61e40120" style="width:100%;display:block"></video>
+  </div>
 </section>
-<!-- My contribution: home screen shot + the raw hand-drawn textures, side by side -->
-<section class="pad rule" id="contribution">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">04</span><span>My contribution</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Illustration and visual design</h2>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0 0 32px;text-wrap:pretty">I was part of the design process from the start, and my main focus was illustration. I drew the game's visuals — the environment, the cage, the flowers and grass — and put them into Godot myself, adjusting things like grass colours directly in the engine. I also designed the home screen. Along the way I learned the basics of Godot, even though coding wasn't my main role.</p>
-<div class="contrib-row" style="display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:start">
-<div class="m-keep">
-<div class="lbl" style="font-size:11px;margin-bottom:10px">Home screen — designed by me</div>
-<img width="2547" height="1606" alt="Gilded Cage main menu, designed by Tarek" src="/assets/img/the-menu-shot.png" srcset="/assets/img/opt/the-menu-shot-480.webp 480w, /assets/img/opt/the-menu-shot-800.webp 800w, /assets/img/opt/the-menu-shot-1200.webp 1200w, /assets/img/opt/the-menu-shot-1600.webp 1600w, /assets/img/opt/the-menu-shot-2400.webp 2400w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 94vw, (max-width: 1280px) 48vw, 707px" style="width:100%;display:block;border:1px solid #dcd9d4"/>
-</div>
-<div>
-<div class="lbl" style="font-size:11px;margin-bottom:10px">Hand-drawn ground textures</div>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#dcd9d4;border:1px solid #dcd9d4">
-<img width="16" height="16" alt="Grass texture, version 1" class="pixel" src="/assets/img/gras2.png" srcset="/assets/img/opt/gras2-16.webp 16w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 47vw, (max-width: 1280px) 20vw, 293px" style="width:100%;display:block;height:auto;aspect-ratio:1/1;object-fit:cover"/>
-<img width="48" height="48" alt="Grass texture, version 2" class="pixel" src="/assets/img/grass-4.png" srcset="/assets/img/opt/grass-4-48.webp 48w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 47vw, (max-width: 1280px) 20vw, 293px" style="width:100%;display:block;height:auto;aspect-ratio:1/1;object-fit:cover"/>
-<img width="48" height="48" alt="Sand texture" class="pixel" src="/assets/img/sand-4.png" srcset="/assets/img/opt/sand-4-48.webp 48w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 94vw, (max-width: 1280px) 40vw, 588px" style="width:100%;display:block;grid-column:span 2;height:auto;aspect-ratio:1/1;object-fit:cover"/>
-</div>
-<p style="font:400 13px/1.5 Archivo;color:#75726e;margin:10px 0 0">Ground tiles I drew and tuned by hand — small details, but they set the whole cosy feel.</p>
-</div>
-</div>
-<div class="m-keep" style="border-top:1px solid #dcd9d4;margin-top:32px;padding-top:32px;display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap">
-<img width="702" height="1984" alt="Gilded Cage exhibition poster, designed by Tarek Alfutih" src="/assets/img/gilded-cage-poster-small-size.jpg" srcset="/assets/img/opt/gilded-cage-poster-small-size-480.webp 480w, /assets/img/opt/gilded-cage-poster-small-size-702.webp 702w" sizes="(max-width: 560px) 90vw, (max-width: 900px) 24vw, (max-width: 1280px) 17vw, 180px" style="width:100%;max-width:180px;display:block;border:1px solid #dcd9d4"/>
-<div style="flex:1;min-width:240px">
-<div class="lbl" style="font-size:11px;margin-bottom:10px">Exhibition poster</div>
-<h3 style="font:700 20px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 12px;text-wrap:pretty">Designed for the game exhibition</h3>
-<p style="font:400 15px/1.6 Archivo;color:#4a4744;max-width:500px;margin:0;text-wrap:pretty">I drew and designed this poster for the course's game exhibition, where Gilded Cage was shown to the public.</p>
-</div>
-</div>
+
+<section class="pad rule" id="concept">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">02</span><span>The challenge</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Make players feel safe, then let them discover they are not</h2>
+  <div class="gc-note"><p><strong>Spoilers and content note:</strong> this page describes the hidden ending, which deals with suicide. If you want to discover the story yourself, <a href="#play">play the game first</a>.</p></div>
+  <p class="gc-p">The theme was "cosy dystopia". Cosy games are calm and relaxing. Dystopian games are about a dark world. We had to give players both feelings in one short game, without one ruining the other.</p>
+  <p class="gc-p" style="margin:0">In our game, a fairy lives in a green, comfortable terrarium. She is trapped and has lost hope of getting out, but the game never says so directly.</p>
+  <div class="gc-stp"><h3>What we wanted players to experience</h3></div>
+  <ul class="gc-rounds"><li><h3>1. Feel calm</h3><p class="gc-t15">The game should be relaxing, with a short routine that is easy to repeat.</p></li><li><h3>2. Know what to do</h3><p class="gc-t15">Players should be able to play without long instructions and reach an ending.</p></li><li><h3>3. Discover the truth</h3><p class="gc-t15">The dark story should be subtle. Players who don't pay attention may miss it.</p></li></ul>
+  <div class="gc-call"><p><strong>The UX problem:</strong> players need hints to know what to do, but they should discover the dark story themselves. If we give too many hints, players just follow them and stop exploring. If a hint says too much, it gives the secret away.</p><p style="margin-top:12px"><strong>Our solution:</strong> picture hints in the fairy's thoughts, which appear only when the player presses the button and nothing else can happen. The hidden flower only gets a question mark.</p></div>
 </section>
+
+<section class="pad rule" id="process">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">03</span><span>The process</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Three diamonds, from a theme to a tested game</h2>
+  <p class="gc-p" style="margin:0">We followed the triple diamond process, with six phases in eight weeks. The first two were about understanding the theme and choosing the right idea. We built and tested the game in the third.</p>
+  <ol class="gc-dias"><li><div class="gc-dia" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 60L150 0V120Z" fill="#1b3ac4"></path><path d="M150 0L300 60L150 120Z" fill="#122a8f"></path></svg><span>Understand</span><span>Define</span></div><h3>Understand and define</h3><p class="gc-t15">We explored what "cosy dystopia" could feel like, studied other games and defined three ideas.</p></li><li><div class="gc-dia" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 60L150 0V120Z" fill="#1b3ac4"></path><path d="M150 0L300 60L150 120Z" fill="#122a8f"></path></svg><span>Sketch</span><span>Decide</span></div><h3>Sketch and decide</h3><p class="gc-t15">We chose one idea, sketched it until it was clear, and decided what the game must have.</p></li><li><div class="gc-dia" aria-hidden="true"><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M0 60L150 0V120Z" fill="#1b3ac4"></path><path d="M150 0L300 60L150 120Z" fill="#122a8f"></path></svg><span>Prototype</span><span>Validate</span></div><h3>Prototype and validate</h3><p class="gc-t15">We built the game in weekly sprints, tested it twice, and evaluated it at an exhibition.</p></li></ol>
+</section>
+
+<section class="pad rule" id="understand">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">04</span><span>Understand and decide</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">What makes a game feel cosy, and what makes it unsettling?</h2>
+  <p class="gc-p" style="margin:0">We looked at how other games create these feelings. Each one led to a decision about how our game should play.</p>
+  <table class="gc-tab"><thead><tr><th scope="col">What we learned from</th><th scope="col">What we decided</th><th scope="col">Why</th></tr></thead><tbody><tr class="gc-acc g" data-acc="open"><th scope="row"><button type="button" class="gc-tg" aria-expanded="true">Stardew Valley</button><span class="gc-dt">Stardew Valley</span></th><td data-l="What we decided">A daily routine of watering flowers and eating their fruit.</td><td data-l="Why">Farming suits a short routine that players can repeat and relax with.</td></tr><tr class="gc-acc g" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">Blackwell Fishing</button><span class="gc-dt">Blackwell Fishing</span></th><td data-l="What we decided">A very short game with a dark side that players can miss.</td><td data-l="Why">A subtle message can still have a strong effect. A short game was also something we could finish, with a start, middle and end.</td></tr><tr class="gc-acc g" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">Outer Wilds</button><span class="gc-dt">Outer Wilds</span></th><td data-l="What we decided">A hidden ending that players find by exploring.</td><td data-l="Why">It rewards curious players, and what they find may not be what they expected.</td></tr></tbody></table>
+  <div class="gc-stp"><h3>Three ideas for the same feeling</h3></div>
+  <p class="gc-p" style="margin:0">We defined three ideas and presented them in a pitch.</p>
+  <ul class="gc-rounds"><li><h3>Animal Island</h3><p class="gc-t15">You are alone on a ruined island and bring it back to life by caring for plants and animals.</p></li><li><h3>Trashcoon</h3><p class="gc-t15">You build a home from recycled waste in a world full of garbage, where humans no longer exist.</p></li><li><h3>Gilded Cage <span class="gc-pick">Chosen</span></h3><p class="gc-t15">You live a calm life as a fairy in a terrarium, and slowly understand that she is trapped.</p></li></ul>
+  <div class="gc-call"><p><strong>Why Gilded Cage:</strong> we voted as a team. We liked the idea, and it felt like a real mix of cosy and dystopian. Trashcoon would also have needed a lot of UI work, and we only had eight weeks.</p></div>
+  <p class="gc-p" style="margin:24px 0 0">We then sketched the idea many times until it was clear. We used MoSCoW to decide what the game must have, because we wanted a small game that was complete, not a big one that was unfinished.</p>
+</section>
+
+<section class="rule" id="loop">
+  <div class="pad" style="padding-bottom:24px">
+    <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">05</span><span>The player's day</span></div>
+    <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Water the flowers, live the day, repeat</h2>
+    <p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0;text-wrap:pretty">Each day the fairy waters a flower, eats a fruit from it, then rests on a bench. Small and repeatable — until she finds the one flower that's different. Watering and eating from that one ends the game, and shows what the cosy loop was really hiding.</p>
+  </div>
+  <div class="loop-strip" data-gc-strip role="group" aria-label="The player's day in three images" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:#dcd9d4">
+    <figure style="margin:0;background:#fff">
+      <img width="3024" height="1964" src="/assets/img/watering-plants.png" srcset="/assets/img/opt/watering-plants-480.webp 480w, /assets/img/opt/watering-plants-800.webp 800w, /assets/img/opt/watering-plants-1200.webp 1200w, /assets/img/opt/watering-plants-1600.webp 1600w, /assets/img/opt/watering-plants-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" alt="Fairy watering the flowers" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#75726e;padding:12px 16px">1 · Water</figcaption>
+    </figure>
+    <figure style="margin:0;background:#fff">
+      <img width="3024" height="1964" src="/assets/img/eating-graps.png" srcset="/assets/img/opt/eating-graps-480.webp 480w, /assets/img/opt/eating-graps-800.webp 800w, /assets/img/opt/eating-graps-1200.webp 1200w, /assets/img/opt/eating-graps-1600.webp 1600w, /assets/img/opt/eating-graps-2400.webp 2400w" sizes="(max-width: 560px) 131vw, (max-width: 900px) 109vw, (max-width: 1280px) 61vw, 904px" alt="Fairy eating a fruit" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">
+      <figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#75726e;padding:12px 16px">2 · Eat</figcaption>
+    </figure>
+    <figure style="margin:0;background:#fff">
+      <div class="gc-fit m-keep" style="position:relative;width:100%;aspect-ratio:4/3;background:#000;overflow:hidden"><img width="2534" height="1600" src="/assets/img/discover-the-hidden-plant-4ebf7c9c.png" srcset="/assets/img/opt/discover-the-hidden-plant-4ebf7c9c-480.webp 480w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-800.webp 800w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1200.webp 1200w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1600.webp 1600w, /assets/img/opt/discover-the-hidden-plant-4ebf7c9c-2400.webp 2400w" sizes="(max-width: 560px) 111vw, (max-width: 900px) 92vw, (max-width: 1280px) 52vw, 765px" alt="Fairy finds the hidden flower" style="position:absolute;left:1.12%;top:10.85%;width:97.72%;height:81.65%;object-fit:cover;display:block;max-width:none"></div>
+      <figcaption style="font:600 12px/1 Archivo;letter-spacing:.05em;text-transform:uppercase;color:#b8232f;padding:12px 16px">3 · Find the different one</figcaption>
+    </figure>
+  </div>
+  <p class="gc-dots" aria-hidden="true"><i data-on="true"></i><i data-on="false"></i><i data-on="false"></i></p>
+  <div class="pad gc-inter">
+    <div class="gc-stp" style="margin-top:0"><h3>Designing how the game answers the player</h3></div>
+    <p class="gc-p" style="margin:0">We guided players through what happens in the world, with pictures and sound. Each decision answers a question that a player might have.</p>
+    <table class="gc-tab"><thead><tr><th scope="col">The player wonders</th><th scope="col">What we designed</th><th scope="col">Why</th></tr></thead><tbody><tr class="gc-acc q" data-acc="open"><th scope="row"><button type="button" class="gc-tg" aria-expanded="true">What do I do next?</button><span class="gc-dt">What do I do next?</span></th><td data-l="What we designed">When the player presses the button and nothing can happen, a thought bubble shows a picture of the next step.</td><td data-l="Why">We wanted to include everyone, not only people who speak one language. A picture also shows exactly which object in the game we mean.</td></tr><tr class="gc-acc q" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">Is there more here?</button><span class="gc-dt">Is there more here?</span></th><td data-l="What we designed">One flower is partly hidden. Near it, the thought bubble only shows a question mark.</td><td data-l="Why">The dark story should be subtle, so the game shows that something is there without explaining it.</td></tr><tr class="gc-acc q" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">What kind of place is this?</button><span class="gc-dt">What kind of place is this?</span></th><td data-l="What we designed">A closed terrarium. When the fairy rests on the bench, the camera zooms out.</td><td data-l="Why">It should feel like a small world that takes care of itself. Zooming out lets players see the cage around it.</td></tr><tr class="gc-acc q" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">How should I feel?</button><span class="gc-dt">How should I feel?</span></th><td data-l="What we designed">Bright, calm music during the game. The credits use the same melody in a sad version.</td><td data-l="Why">The calm music gives a feeling of peace. The sad version creates a contrast after the ending.</td></tr><tr class="gc-acc q" data-acc><th scope="row"><button type="button" class="gc-tg" aria-expanded="false">What is happening to the fairy?</button><span class="gc-dt">What is happening to the fairy?</span></th><td data-l="What we designed">The screen fades to black during the ending.</td><td data-l="Why">The fade was meant to show, without words, that the fairy is slowly dying.</td></tr></tbody></table>
+    <div style="height:8px"></div>
+    <div class="gc-icons">
+    <span class="gc-ic" role="img" aria-label="Water droplet" style="--c:0;--r:0;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Crossed-out water droplet" style="--c:1;--r:0;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Crossed-out watering can" style="--c:2;--r:0;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Watering can on its stand" style="--c:3;--r:0;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Watering can" style="--c:4;--r:0;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Question mark" style="--c:0;--r:1;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Sprouting plant" style="--c:1;--r:1;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Fruit" style="--c:2;--r:1;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Bench" style="--c:3;--r:1;--k:2"></span>
+    <span class="gc-ic" role="img" aria-label="Yellow flower" style="--c:4;--r:1;--k:2"></span>
+  </div>
+  <p class="gc-cap">The ten pictures used inside the thought bubble. The crossed-out droplet, second from the left, confused many players.</p>
+  </div>
+</section>
+
+<section class="pad rule" id="agile">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">06</span><span>Prototype</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Building the game in small, finished steps</h2>
+  <p class="gc-p" style="margin:0">We built the game with Scrum in an Agile team, one small finished feature at a time. A shared Trello board showed who was working on what.</p>
+  <ol class="gc-sprint" aria-label="One weekly sprint">
+    <li><h3>1. Plan</h3><p>At the start of the week, we chose the tasks and each person took a set.</p></li>
+    <li><h3>2. Build</h3><p>We worked in small groups for story, art, sound and programming.</p></li>
+    <li><h3>3. Share</h3><p>Art and sound went to the programmers through GitHub, so everyone could work at the same time.</p></li>
+    <li><h3>4. Review</h3><p>At the end of the week, we checked our progress and added new tasks.</p></li>
+  </ol>
+  <div class="gc-acc a" data-acc><button type="button" class="gc-tg" aria-expanded="false">Why Agile, and why Godot</button><div class="gc-more"><p class="gc-p" style="margin:24px 0 0"><strong>Why Agile:</strong> with weekly sprints, everyone always had a task, no one did the same work twice, and we could adjust the plan each week. We built every "must have" on time and left some of the other ideas out.</p>
+  <p class="gc-p" style="margin:16px 0 0"><strong>Why Godot:</strong> some of us had used it before, and it was the quickest game engine to learn for those who hadn't.</p></div></div>
+</section>
+
 <section class="pad rule" id="testing">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">05</span><span>What testing found</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Two playtests, then an exhibition</h2>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:700px;margin:0 0 28px;text-wrap:pretty">We tested the game twice during development, then again in front of the public at a game exhibition. Some of what we learned:</p>
-<div class="findings-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:#dcd9d4;border:1px solid #dcd9d4">
-<div style="background:#fff;padding:20px"><p style="font:400 15px/1.6 Archivo;margin:0">Many players missed the secret ending entirely, or thought the fairy just fell asleep instead of dying.</p></div>
-<div style="background:#fff;padding:20px"><p style="font:400 15px/1.6 Archivo;margin:0">A crossed-out water droplet icon confused players — they thought they needed to refill the watering can instead of finding more flowers.</p></div>
-<div style="background:#fff;padding:20px"><p style="font:400 15px/1.6 Archivo;margin:0">The fade to black at the ending happened too fast, so players didn't get time to understand what was going on.</p></div>
-<div style="background:#fff;padding:20px"><p style="font:400 15px/1.6 Archivo;margin:0">Players liked the exploration, the graphics, and the music — and the ones who understood the story liked it too.</p></div>
-</div>
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">07</span><span>Validate</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">We tested with players three times</h2>
+  <p class="gc-p" style="margin:0">In every round, people explored the game on their own. A developer was nearby to answer questions or give a hint when needed.</p>
+  <ol class="gc-rounds">
+    <li class="gc-acc t" data-acc><h3><button type="button" class="gc-tg" aria-expanded="false">Playtest 1</button><span class="gc-dt">Playtest 1</span></h3><dl class="gc-dl"><dt>Method</dt><dd>Play, then a questionnaire with ratings and open questions.</dd></dl><dl class="gc-dl gc-more"><dt>Why</dt><dd>We wanted answers we could measure about specific parts of the game.</dd><dt>What it changed</dt><dd>The open answers told us more than the ratings, so we replaced the questionnaire with interviews.</dd></dl></li>
+    <li class="gc-acc t" data-acc="open"><h3><button type="button" class="gc-tg" aria-expanded="true">Playtest 2</button><span class="gc-dt">Playtest 2</span></h3><dl class="gc-dl"><dt>Method</dt><dd>Observation with notes on paper, then an informal interview.</dd></dl><dl class="gc-dl gc-more"><dt>Why</dt><dd>In an interview, we could ask follow-up questions and understand the reasons behind an answer.</dd><dt>What it showed</dt><dd>Where players couldn't tell how close to stand, where they needed extra hints, and which animations and assets needed work.</dd></dl></li>
+    <li class="gc-acc t" data-acc><h3><button type="button" class="gc-tg" aria-expanded="false">Exhibition</button><span class="gc-dt">Exhibition</span></h3><dl class="gc-dl"><dt>Method</dt><dd>The finished game, played by visitors. One of us took notes while another helped the players.</dd></dl><dl class="gc-dl gc-more"><dt>Why</dt><dd>With two roles, one person could focus fully on observing.</dd><dt>What it showed</dt><dd>Players went to refill the watering can when they should have looked for more flowers. They also wanted to use objects such as the shelves, and suggested showing how the fairy feels.</dd></dl></li>
+  </ol>
+  <div class="gc-call"><p><strong>The gap in our testing:</strong> we removed the hidden flower from both playtests so that reactions to the ending would be genuine later. This also meant the most important moment in the game wasn't tested until the exhibition, at the end of the course.</p></div>
+  <div class="gc-stp"><h3>Did players get the experience we wanted?</h3></div>
+  <ul class="gc-rounds"><li><h3>1. Feel calm</h3><p class="gc-res ok">Worked</p><p class="gc-t15">Players found the game comfortable and cosy. They liked the exploration, the music and the use of silence.</p></li><li><h3>2. Know what to do</h3><p class="gc-res">Partly worked</p><p class="gc-t15">Players generally understood the routine, but some hints and interactions confused them.</p></li><li><h3>3. Discover the truth</h3><p class="gc-res bad">Often failed</p><p class="gc-t15">Many missed the hidden ending or misread it. Those who understood the story liked it.</p></li></ul>
+  <div class="gc-stp"><h3>Four problems behind the result</h3></div>
+  <ol class="gc-fnd">
+    <li><b>1</b><p>Many players misunderstood the crossed-out water droplet and went to refill the watering can.</p></li>
+    <li><b>2</b><p>Players didn't know which objects they could use, or how close they had to stand.</p></li>
+    <li><b>3</b><p>Players followed the hints instead of exploring, and many missed the hidden ending.</p></li>
+    <li><b>4</b><p>Many players who saw the ending thought the fairy had fallen asleep.</p></li>
+  </ol>
+  <p class="gc-cap">Our report doesn't say how many people played, so these are observations and not percentages.</p>
 </section>
+
+<section class="pad rule" id="decisions">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">08</span><span>Next iteration</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">From four problems to four proposals</h2>
+  <p class="gc-p">This was a course project, and the course ended after the exhibition. We had no time to improve the game and test it again. These proposals show what I would do next. They build on our report and on new ideas I added after the project. The pictures are simple sketches made from the game's own graphics.</p>
+  <p class="gc-status">The proposed solutions below have not yet been built or tested with players.</p>
+
+  <article class="gc-it" aria-labelledby="gd1">
+    <div class="gc-cmp">
+      <figure><figcaption>Tested game</figcaption><div class="gc-pic"><span class="gc-bub" role="img" aria-label="Thought bubble with a crossed-out water droplet"><span class="gc-ic" aria-hidden="true" style="--c:1;--r:0;--k:5"></span></span></div><p class="gc-say">We meant: this plant has enough water.<br>Players read: my can is empty.</p></figure>
+      <figure><figcaption>Proposal</figcaption><div class="gc-pic"><span class="gc-bub" role="img" aria-label="Thought bubble with a sprouting plant"><span class="gc-ic" aria-hidden="true" style="--c:1;--r:1;--k:5"></span></span></div><p class="gc-say">Go and find another plant.</p></figure>
+    </div>
+    <div>
+      <p class="gc-num">Decision 01<span class="gc-of"> of 4</span></p>
+      <h3 id="gd1">Making the water hint clear</h3>
+      <div class="gc-ct"><b>Problem</b><p>We chose pictures so that everyone could understand the hints. But this one says "no water" without showing if it means the plant or the watering can. Many players went back to refill the can.</p></div>
+      <div class="gc-ct s"><b>Proposed solution</b><p>Replace the crossed-out droplet with the sprouting plant, which is already one of the game's icons.</p></div>
+      <div class="gc-acc d" data-acc="open"><button type="button" class="gc-tg" aria-expanded="true">Why, and how to test it</button><div class="gc-more"><p class="gc-why"><strong>Why:</strong> The hint would show what to do next, not what to stop doing. Another option is to let the plant itself look watered, but players could miss that if they look away.</p>
+      <p class="gc-why"><strong>Next test:</strong> Compare the two icons. After the first plant is watered, does the player go to the watering can or to another plant?</p></div></div>
+      <span class="gc-badge">Proposal · Not built or tested</span>
+    </div>
+  </article>
+  <article class="gc-it" aria-labelledby="gd2">
+    <div class="gc-cmp">
+      <figure><figcaption>Tested game</figcaption><div class="gc-pic" role="img" aria-label="The fairy next to a flower and a bench, with nothing marked" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%"></div><p class="gc-say">Nothing shows which object is within reach.</p></figure>
+      <figure><figcaption>Proposal</figcaption><div class="gc-pic" role="img" aria-label="The same scene with white corners around the flower within reach" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%"><span class="gc-cor" style="left:4%;top:38%;width:25%;height:48%"></span></div><p class="gc-say">The flower is marked when the fairy is close enough.</p></figure>
+    </div>
+    <div>
+      <p class="gc-num">Decision 02<span class="gc-of"> of 4</span></p>
+      <h3 id="gd2">Showing what players can use</h3>
+      <div class="gc-ct"><b>Problem</b><p>The same button used objects and opened the thought bubble. Players tried to use scenery, and missed real objects because they stood too far away.</p></div>
+      <div class="gc-ct s"><b>Proposed solution</b><p>Mark an object when it is within reach, and play a soft sound at the same time.</p></div>
+      <div class="gc-acc d" data-acc><button type="button" class="gc-tg" aria-expanded="false">Why, and how to test it</button><div class="gc-more"><p class="gc-why"><strong>Why:</strong> Players could see what they can use before they press. Using both a mark and a sound also helps people who play without sound.</p>
+      <p class="gc-why"><strong>Next test:</strong> Ask players to find everything they can use. Count the presses on scenery and the objects they miss.</p></div></div>
+      <span class="gc-badge">Proposal · Not built or tested</span>
+    </div>
+  </article>
+  <article class="gc-it" aria-labelledby="gd3">
+    <div class="gc-cmp">
+      <figure><figcaption>Tested game</figcaption><div class="gc-pic pale"><span class="gc-ic" role="img" aria-label="Water" style="--c:0;--r:0;--k:3"></span><span aria-hidden="true">→</span><span class="gc-ic" role="img" aria-label="Fruit" style="--c:2;--r:1;--k:3"></span><span aria-hidden="true">→</span><span class="gc-ic" role="img" aria-label="Bench" style="--c:3;--r:1;--k:3"></span></div><p class="gc-say">The hints lead through the whole routine.</p></figure>
+      <figure><figcaption>Proposal</figcaption><div class="gc-pic" role="img" aria-label="The shelf in the fairy's house marked as something to discover" style="background-image:url(/assets/img/opt/discover-the-hidden-plant-4ebf7c9c-1200.webp);background-size:222.97% auto;background-position:70.78% 60.52%"><span class="gc-cor" style="left:46%;top:29%;width:42%;height:68%"></span></div><p class="gc-say">The shelf becomes something extra to discover.</p></figure>
+    </div>
+    <div>
+      <p class="gc-num">Decision 03<span class="gc-of"> of 4</span></p>
+      <h3 id="gd3">Giving players a reason to explore</h3>
+      <div class="gc-ct"><b>Problem</b><p>Players could finish the daily routine by following the thought bubbles. Some repeated it, expecting something to change, and never found the hidden flower.</p></div>
+      <div class="gc-ct s"><b>Proposed solution</b><p>Add small things to discover outside the routine, such as the shelves players wanted to use. Show a hint only after the player has been stuck for a moment.</p></div>
+      <div class="gc-acc d" data-acc><button type="button" class="gc-tg" aria-expanded="false">Why, and how to test it</button><div class="gc-more"><p class="gc-why"><strong>Why:</strong> If looking around is rewarded early, players may keep looking and find the hidden flower themselves.</p>
+      <p class="gc-why"><strong>Next test:</strong> Watch whether players leave the routine on their own, and whether they find the hidden flower without our help.</p></div></div>
+      <span class="gc-badge">Proposal · Not built or tested</span>
+    </div>
+  </article>
+  <article class="gc-it" aria-labelledby="gd4">
+    <div class="gc-cmp">
+      <figure><figcaption>Tested game</figcaption><div class="gc-frames" role="img" aria-label="Four frames that turn black almost at once"><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0.8"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:1"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:1"></div></div><p class="gc-say">The screen turns black too fast.</p></figure>
+      <figure><figcaption>Proposal</figcaption><div class="gc-frames" role="img" aria-label="Four frames that slowly become darker"><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0.2"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0.42"></div><div class="gc-pic" style="background-image:url(/assets/img/opt/watering-plants-1200.webp);background-size:220.37% auto;background-position:63.08% 65.24%;--o:0.65"></div></div><p class="gc-say">The scene darkens slowly and stays visible.</p></figure>
+    </div>
+    <div>
+      <p class="gc-num">Decision 04<span class="gc-of"> of 4</span></p>
+      <h3 id="gd4">Giving the ending time to be understood</h3>
+      <div class="gc-ct"><b>Problem</b><p>The screen went dark too fast, and many players thought the fairy was only taking a nap.</p></div>
+      <div class="gc-ct s"><b>Proposed solution</b><p>Slow down the fade and keep the fairy visible until the end of the scene.</p></div>
+      <div class="gc-acc d" data-acc><button type="button" class="gc-tg" aria-expanded="false">Why, and how to test it</button><div class="gc-more"><p class="gc-why"><strong>Why:</strong> The whole story depends on this moment. A slower fade keeps the scene quiet but gives players time to understand it.</p>
+      <p class="gc-why"><strong>Next test:</strong> After the ending, ask players to describe what happened in their own words, without mentioning sleep or death.</p></div></div>
+      <span class="gc-badge">Proposal · Not built or tested</span>
+    </div>
+  </article>
+  <div class="gc-call"><p><strong>An idea we were careful with:</strong> players suggested showing how the fairy feels, for example in her thought bubbles. That could make the story clearer. It could also break the cosy feeling, weaken the ending, and stop players from making their own interpretation. I would test this only if the four smaller changes aren't enough.</p></div>
+</section>
+
+<section class="pad rule" id="contribution">
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">09</span><span>My contribution</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">Part of the design process from start to finish</h2>
+  <p class="gc-p">I took part in the whole design process, from the theme and the three ideas to the playtests and the exhibition. We made the design decisions together as a team.</p>
+  <p class="gc-p"><strong>User testing:</strong> I observed how people played and interviewed them about their experience.</p>
+  <p class="gc-p"><strong>UI and visual design:</strong> I designed the home screen, which shows the controls before the game starts. I also drew the grass and the ground, and made the materials for the exhibition.</p>
+  <p class="gc-p" style="margin:0"><strong>After the project:</strong> I went back to our test results and looked at them as a UX designer: why each problem happened, what to change and how to test it.</p>
+  <div class="gc-art-s">
+    <div class="menu" role="img" aria-label="Gilded Cage home screen, designed by Tarek" style="background-image:url(/assets/img/opt/the-menu-shot-480.webp)"></div>
+    <div role="img" aria-label="Grass texture, version 1" style="background-image:url(/assets/img/gras2.png)"></div>
+    <div role="img" aria-label="Grass texture, version 2" style="background-image:url(/assets/img/grass-4.png)"></div>
+    <div role="img" aria-label="Sand texture" style="background-image:url(/assets/img/sand-4.png)"></div>
+  </div>
+  <p class="gc-cap">Home screen and ground textures I designed.</p>
+</section>
+
 <section class="pad rule" id="play">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">06</span><span>Play it / read it</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">The game and its report</h2>
-<p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:640px;margin:0 0 24px;text-wrap:pretty">Gilded Cage is a finished, playable game.</p>
-<p class="dl-note" style="display:none;margin:0;background:#e5e9fb;color:#122a8f;font:500 15px/1.5 Archivo;padding:14px 16px">The game and full report are available on laptop and desktop only.</p>
-<div class="dl-row" style="display:flex;gap:16px;flex-wrap:wrap">
-<a class="gc-play" href="/play/gilded-cage/" style="display:inline-block;background:#1b3ac4;color:#fff;font:600 14px/1 Archivo;letter-spacing:.02em;padding:16px 28px;border:1px solid #1b3ac4;text-decoration:none">Play Gilded Cage in your browser <span aria-hidden="true">→</span></a>
-<a class="gc-report" download="" href="/files/DAT375_ProjectReport.pdf" style="display:inline-block;background:#e5e9fb;color:#122a8f;font:600 14px/1 Archivo;letter-spacing:.02em;padding:16px 28px;border:1px dashed #1b3ac4;text-decoration:none">Download the full report (PDF)</a>
-</div>
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">10</span><span>Play it / read it</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty;color:#201e1d">The game and its report</h2>
+  <p style="font:400 17px/1.6 Archivo;color:#4a4744;max-width:640px;margin:0 0 24px;text-wrap:pretty">Gilded Cage is a finished, playable game.</p>
+  <p class="dl-note" style="display:none;margin:0;background:#e5e9fb;color:#122a8f;font:500 15px/1.5 Archivo;padding:14px 16px"><strong>Gilded Cage is a computer game, not a mobile or tablet game.</strong> You play it with a keyboard. To try it yourself, open this page on a laptop or desktop.</p>
+  <div class="dl-row" style="display:flex;gap:16px;flex-wrap:wrap">
+    <button type="button" class="gc-copy" data-copy-game>Copy link to the game</button>
+    <a class="gc-play" href="/play/gilded-cage/" style="display:inline-block;background:#1b3ac4;color:#fff;font:600 14px/1 Archivo;letter-spacing:.02em;padding:16px 28px;border:1px solid #1b3ac4;text-decoration:none">Play Gilded Cage in your browser <span aria-hidden="true">→</span></a>
+    <a class="gc-report" download="" href="/files/DAT375_ProjectReport.pdf" style="display:inline-block;background:#e5e9fb;color:#122a8f;font:600 14px/1 Archivo;letter-spacing:.02em;padding:16px 28px;border:1px dashed #1b3ac4;text-decoration:none">Download the full report (PDF)</a>
+  </div>
+  <p class="gc-copied" role="status"></p>
 </section>
+
 <section class="pad" id="learned" style="background:#e5e9fb">
-<div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">07</span><span>What I learned</span></div>
-<h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">From static images to a game engine</h2>
-<p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0 0 16px;text-wrap:pretty">Gilded Cage was my first time putting illustration directly into a game engine, not just handing off static images. Learning the basics of Godot helped me understand how visual design actually meets code, and what's realistic to ask for as a designer working with a small team.</p>
-<p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0;text-wrap:pretty">Watching people play at the exhibition also showed me how much a single icon or a few seconds of pacing can change whether players understand your story at all.</p>
+  <div class="lbl sec-lbl" style="display:flex;align-items:center;gap:12px;margin:0 0 14px;font:600 12px/1.3 Archivo;letter-spacing:.14em;text-transform:uppercase;color:#122a8f"><span class="sec-n" style="flex:none;width:26px;height:26px;border-radius:50%;background:#1b3ac4;color:#fff;font:700 12px/1 Archivo;letter-spacing:0;display:inline-flex;align-items:center;justify-content:center">11</span><span>What I learned</span></div>
+  <h2 style="font:700 26px/1.25 Archivo;letter-spacing:-.01em;margin:0 0 14px;text-wrap:pretty">A single icon can change the whole story</h2>
+  <p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0 0 16px;text-wrap:pretty">Observing and interviewing players showed me how much a single icon or a few seconds of pacing can change whether players understand your story at all.</p>
+  <p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0 0 16px;text-wrap:pretty">I also learned that a picture is not automatically clear to everyone. We used pictures to avoid language barriers, but a picture can be misunderstood too. It needs to be tested in the same way as text.</p>
+  <p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0 0 16px;text-wrap:pretty">Next time I would test the most important moment early, even if it spoils the surprise for a few testers. New people can always see it fresh at the end.</p>
+  <p style="font:400 17px/1.6 Archivo;color:#1c1b1a;max-width:680px;margin:0;text-wrap:pretty">Working directly in Godot also helped me understand how visual design actually meets code, and what's realistic to ask for as a designer working with a small team.</p>
 </section>
   <div class="btt"><a href="#" data-top="1">↑ Back to Top</a></div>
   </main>
@@ -281,6 +578,6 @@ nav a:hover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2
 <script src="/assets/js/site.js?v=17be0410" defer></script>
 <script src="/assets/js/legacy.js?v=3b76c0cc" defer></script>
 <script src="/assets/js/fit-media.js?v=9c1174ca" defer></script>
-<script src="/assets/js/pages/gilded-cage.js?v=32923b50" defer></script>
+<script src="/assets/js/pages/gilded-cage.js?v=56b084f4" defer></script>
 </body>
 </html>
